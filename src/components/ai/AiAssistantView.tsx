@@ -28,12 +28,17 @@ export function AiAssistantView({ replyDelayMs = 550 }: AiAssistantViewProps) {
   const [inputValue, setInputValue] = useState('');
   const [isThinking, setIsThinking] = useState(false);
   const feedEndRef = useRef<HTMLDivElement>(null);
+  const hasMountedRef = useRef(false);
 
   const activeSession =
     state.chatSessions.find((session) => session.id === state.activeChatSessionId) ??
     state.chatSessions[0];
 
   useEffect(() => {
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      return;
+    }
     feedEndRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
   }, [activeSession?.messages.length, isThinking]);
 
