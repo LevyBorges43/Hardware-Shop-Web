@@ -57,3 +57,7 @@ if (typeof window !== 'undefined' && !window.IntersectionObserver) {
     value: MockIntersectionObserver,
   });
 }
+
+if (typeof Element !== 'undefined' && !Element.prototype.scrollIntoView) {
+  Element.prototype.scrollIntoView = vi.fn();
+}
