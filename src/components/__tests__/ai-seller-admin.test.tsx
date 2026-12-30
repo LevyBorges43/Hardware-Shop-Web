@@ -9,6 +9,7 @@ import { SellerOrdersView } from '@/components/seller/SellerOrdersView';
 import { SellerProductFormView } from '@/components/seller/SellerProductFormView';
 import { AdminAiConfigView } from '@/components/admin/AdminAiConfigView';
 import { AccountView } from '@/components/account/AccountView';
+import { NotificationsView } from '@/components/account/NotificationsView';
 
 function renderWithProviders(ui: React.ReactElement) {
   return render(
@@ -97,12 +98,23 @@ describe('AI Assistant, Account, Seller, and Admin flows', () => {
     ).toBeInTheDocument();
   });
 
-  it('promotes account to seller and switches notification tabs in AccountView', async () => {
+  it('promotes account to seller in AccountView without inline notifications', async () => {
     const user = userEvent.setup();
     renderWithProviders(<AccountView />);
 
+    expect(screen.queryByText('Central de Notificações')).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Ativar conta de Vendedor' }));
     expect(screen.getByText('Perfil de Vendedor ativo')).toBeInTheDocument();
+  });
+
+  it('renders dedicated Central de Notificações screen and switches notification tabs', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<NotificationsView />);
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Central de Notificações' })
+    ).toBeInTheDocument();
+    expect(screen.getByText('Sua pergunta foi respondida')).toBeInTheDocument();
 
     const sellerTab = screen.getByRole('tab', { name: 'Perguntas Recebidas' });
     await user.click(sellerTab);

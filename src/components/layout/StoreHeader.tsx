@@ -20,6 +20,7 @@ export function StoreHeader() {
   const { totalItems } = calculateCartSummary(state.cartItems);
   const hasUnreadNotifications = state.notifications.some((n) => !n.read);
   const isAiActive = pathname === '/assistente-ia';
+  const isNotificationsActive = pathname === '/notificacoes';
 
   useEffect(() => {
     function handleOutsideClick(event: MouseEvent) {
@@ -99,9 +100,15 @@ export function StoreHeader() {
 
           <div className="relative inline-flex">
             <Link
-              href="/perfil#central-notificacoes"
+              href="/notificacoes"
+              aria-current={isNotificationsActive ? 'page' : undefined}
               aria-label={hasUnreadNotifications ? 'Notificações não lidas' : 'Notificações'}
-              className="relative inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change"
+              className={cn(
+                'relative inline-flex items-center justify-center w-10 h-10 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change',
+                isNotificationsActive
+                  ? 'bg-light-surface-container text-light-primary'
+                  : 'bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface'
+              )}
             >
               <Icon name="notifications" size={20} />
             </Link>

@@ -35,7 +35,8 @@ Quando `NEXT_PUBLIC_API_BASE_URL` está definida, `HttpHardwareShopService` (`sr
 | `/login` | Login & Cadastro |
 | `/carrinho` | Carrinho & Checkout Stripe |
 | `/pedidos` | Meus Pedidos |
-| `/perfil` | Perfil, Segurança & Central de Notificações |
+| `/perfil` | Perfil & Segurança (Dados, E-mail, Senha e Tornar-se Vendedor) |
+| `/notificacoes` | Central de Notificações |
 | `/assistente-ia` | Assistente de IA & Montador de PC (Chat animado + lote) |
 | `/vendedor/produtos` | Painel do Vendedor — Meus Produtos |
 | `/vendedor/produtos/novo` | Painel do Vendedor — Cadastrar Produto |
