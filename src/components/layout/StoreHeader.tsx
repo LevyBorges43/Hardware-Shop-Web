@@ -52,15 +52,17 @@ export function StoreHeader() {
 
   return (
     <header className="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
-      <div className="max-w-[1360px] mx-auto px-6 lg:px-page-margin h-16 flex items-center justify-between gap-4 lg:gap-6">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-page-margin h-16 flex items-center justify-between gap-3 sm:gap-4 lg:gap-6">
         <Link
           href="/"
-          className="inline-flex items-center gap-2.5 shrink-0 text-light-on-surface hover:text-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded"
+          className="inline-flex items-center gap-2 sm:gap-2.5 shrink-0 text-light-on-surface hover:text-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded"
         >
           <span className="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary">
             <Icon name="memory" size={18} />
           </span>
-          <span className="font-headline text-title-lg text-light-on-surface">Hardware Shop</span>
+          <span className="font-headline text-title-md sm:text-title-lg text-light-on-surface">
+            Hardware Shop
+          </span>
         </Link>
 
         <div className="flex-1 max-w-xl hidden sm:block">
@@ -203,6 +205,15 @@ export function StoreHeader() {
             </AnimatePresence>
           </div>
         </nav>
+      </div>
+
+      <div className="sm:hidden border-t border-light-outline-variant px-4 py-2.5 bg-light-surface-container-lowest">
+        <SearchBar
+          inputId="search-input-mobile"
+          value={state.searchQuery}
+          onChange={handleSearchChange}
+          onSubmit={handleSearchSubmit}
+        />
       </div>
     </header>
   );

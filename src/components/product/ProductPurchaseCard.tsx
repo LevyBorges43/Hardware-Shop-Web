@@ -30,14 +30,14 @@ export function ProductPurchaseCard({ product, onAddToCart }: ProductPurchaseCar
   };
 
   return (
-    <div className="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+    <div className="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-5 sm:p-gutter-xl flex flex-col gap-gutter-lg">
       <div className="flex flex-col gap-gutter-sm">
         <div className="flex items-center justify-between gap-4">
           <Badge variant="category">{product.category}</Badge>
           <Badge variant={stockInfo.tone}>{stockInfo.label}</Badge>
         </div>
 
-        <h1 className="font-headline text-headline-lg text-light-on-surface text-balance">
+        <h1 className="font-headline text-headline-md sm:text-headline-lg text-light-on-surface text-balance">
           {product.name}
         </h1>
 

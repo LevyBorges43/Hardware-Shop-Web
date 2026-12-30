@@ -11,7 +11,7 @@ export function CustomerOrdersView() {
   return (
     <SurfaceEntrance className="flex flex-col gap-gutter-xl">
       <div className="flex flex-col gap-1">
-        <h1 className="font-headline text-headline-lg text-light-on-surface">Meus Pedidos</h1>
+        <h1 className="font-headline text-headline-md sm:text-headline-lg text-light-on-surface">Meus Pedidos</h1>
         <p className="font-body text-body-md text-light-on-surface-variant tabular-nums">
           {state.customerOrders.length}{' '}
           {state.customerOrders.length === 1

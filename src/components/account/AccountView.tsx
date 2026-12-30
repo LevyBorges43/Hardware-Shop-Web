@@ -68,7 +68,7 @@ export function AccountView() {
   return (
     <SurfaceEntrance className="flex flex-col gap-gutter-xl">
       <div className="flex flex-col gap-1">
-        <h1 className="font-headline text-headline-lg text-light-on-surface">Minha Conta</h1>
+        <h1 className="font-headline text-headline-md sm:text-headline-lg text-light-on-surface">Minha Conta</h1>
         <p className="font-body text-body-md text-light-on-surface-variant">
           Gerencie seus dados pessoais, segurança da conta e notificações.
         </p>
@@ -390,14 +390,9 @@ export function AccountView() {
                     className="p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-3"
                   >
                     <div className="flex flex-col gap-1.5">
-                      <div className="flex flex-wrap items-center gap-2.5">
-                        <span className="font-title text-title-sm text-light-on-surface">
-                          {notification.title}
-                        </span>
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-mono text-mono-sm">
-                          {notification.eventType}
-                        </span>
-                      </div>
+                      <span className="font-title text-title-sm text-light-on-surface">
+                        {notification.title}
+                      </span>
                       <p className="font-body text-body-md text-light-on-surface-variant">
                         {notification.message}
                       </p>

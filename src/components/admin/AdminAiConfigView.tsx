@@ -59,7 +59,7 @@ export function AdminAiConfigView() {
     <div className="flex flex-col gap-gutter-lg max-w-6xl w-full">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <h1 className="font-headline text-headline-lg text-light-on-surface">
+          <h1 className="font-headline text-headline-md sm:text-headline-lg text-light-on-surface">
             Configuração do Assistente de IA
           </h1>
           <p className="font-body text-body-md text-light-on-surface-variant">
@@ -184,7 +184,7 @@ export function AdminAiConfigView() {
                 <span>{draft.encryptionLabel}</span>
               </Badge>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
               {editingKey ? (
                 <input
                   id="ai-api-key"
@@ -256,7 +256,7 @@ export function AdminAiConfigView() {
             )}
           </AnimatePresence>
 
-          <div className="pt-4 border-t border-light-outline-variant flex items-center justify-end gap-3">
+          <div className="pt-4 border-t border-light-outline-variant flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-3">
             <Button variant="secondary" onClick={handleDiscard} className="px-5">
               Descartar alterações
             </Button>

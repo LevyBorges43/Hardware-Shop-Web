@@ -105,8 +105,8 @@ export function AiAssistantView({ replyDelayMs = 550 }: AiAssistantViewProps) {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-      <div className="lg:col-span-3">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-start">
+      <div className="order-2 lg:order-1 lg:col-span-3">
         <ChatSidebar
           sessions={state.chatSessions}
           activeSessionId={activeSession?.id ?? ''}
@@ -118,9 +118,9 @@ export function AiAssistantView({ replyDelayMs = 550 }: AiAssistantViewProps) {
 
       <section
         aria-label="Chat com Assistente de IA"
-        className="lg:col-span-9 bg-light-surface-container-lowest rounded-md border border-light-outline-variant flex flex-col overflow-hidden"
+        className="order-1 lg:order-2 lg:col-span-9 bg-light-surface-container-lowest rounded-md border border-light-outline-variant flex flex-col overflow-hidden"
       >
-        <div className="px-6 py-4 bg-light-surface-container-low border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
+        <div className="px-4 sm:px-6 py-4 bg-light-surface-container-low border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center justify-center w-9 h-9 rounded bg-light-secondary-container text-light-on-secondary-container">
               <Icon name="smart_toy" size={20} />
@@ -150,7 +150,7 @@ export function AiAssistantView({ replyDelayMs = 550 }: AiAssistantViewProps) {
           )}
         </div>
 
-        <div className="p-6 flex flex-col gap-gutter-lg min-h-[420px]">
+        <div className="p-4 sm:p-6 flex flex-col gap-gutter-lg min-h-[360px] sm:min-h-[420px]">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={activeSession?.id}
@@ -234,7 +234,7 @@ export function AiAssistantView({ replyDelayMs = 550 }: AiAssistantViewProps) {
           <div ref={feedEndRef} />
         </div>
 
-        <div className="px-6 py-4 bg-light-surface-container-low border-t border-light-outline-variant flex flex-col gap-3">
+        <div className="px-4 sm:px-6 py-4 bg-light-surface-container-low border-t border-light-outline-variant flex flex-col gap-3">
           <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Sugestões rápidas">
             {AI_QUICK_SUGGESTIONS.map((suggestion) => (
               <motion.button
@@ -251,7 +251,7 @@ export function AiAssistantView({ replyDelayMs = 550 }: AiAssistantViewProps) {
             ))}
           </div>
 
-          <form onSubmit={handleSubmit} className="flex items-center gap-3">
+          <form onSubmit={handleSubmit} className="flex items-center gap-2 sm:gap-3">
             <input
               type="text"
               value={inputValue}
@@ -263,16 +263,17 @@ export function AiAssistantView({ replyDelayMs = 550 }: AiAssistantViewProps) {
                   ? 'Pergunte sobre compatibilidade, preços em estoque ou peça uma nova build...'
                   : 'O assistente está pausado nas configurações administrativas.'
               }
-              className="flex-1 h-11 px-4 rounded bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md border border-light-outline-variant focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary disabled:opacity-60"
+              className="flex-1 min-w-0 h-11 px-3.5 sm:px-4 rounded bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md border border-light-outline-variant focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary disabled:opacity-60"
             />
             <Button
               type="submit"
               variant="primary"
               size="lg"
               disabled={isThinking || !inputValue.trim() || !state.aiConfig.enabled}
-              className="px-5"
+              className="px-3.5 sm:px-5 shrink-0"
+              aria-label="Enviar mensagem"
             >
-              <span>Enviar</span>
+              <span className="hidden sm:inline">Enviar</span>
               <Icon name="send" size={18} />
             </Button>
           </form>

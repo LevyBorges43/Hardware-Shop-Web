@@ -19,11 +19,11 @@ export function ProductSpecsTable({ specs }: ProductSpecsTableProps) {
               <tr key={spec.id} className="bg-light-surface-container-lowest">
                 <th
                   scope="row"
-                  className="w-1/3 px-6 py-3.5 font-label text-label-lg text-light-on-surface-variant bg-light-surface-container-low"
+                  className="w-2/5 sm:w-1/3 px-4 sm:px-6 py-3.5 font-label text-label-md sm:text-label-lg text-light-on-surface-variant bg-light-surface-container-low"
                 >
                   {spec.key}
                 </th>
-                <td className="px-6 py-3.5 font-mono text-mono-sm text-light-on-surface tabular-nums">
+                <td className="px-4 sm:px-6 py-3.5 font-mono text-mono-sm text-light-on-surface tabular-nums">
                   {spec.value}
                 </td>
               </tr>

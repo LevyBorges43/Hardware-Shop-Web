@@ -106,6 +106,7 @@ describe('AI Assistant, Account, Seller, and Admin flows', () => {
 
     const sellerTab = screen.getByRole('tab', { name: 'Perguntas Recebidas' });
     await user.click(sellerTab);
-    expect(await screen.findByText('QUESTION_CREATED')).toBeInTheDocument();
+    expect(await screen.findByText('Nova pergunta no produto')).toBeInTheDocument();
+    expect(screen.queryByText('QUESTION_CREATED')).not.toBeInTheDocument();
   });
 });

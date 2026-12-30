@@ -48,7 +48,7 @@ export function CatalogView() {
           <div className="flex flex-col gap-1">
             <h1
               id="catalog-heading"
-              className="font-headline text-headline-lg text-light-on-surface text-balance"
+              className="font-headline text-headline-md sm:text-headline-lg text-light-on-surface text-balance"
             >
               Componentes de Hardware
             </h1>

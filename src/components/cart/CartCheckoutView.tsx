@@ -17,7 +17,7 @@ export function CartCheckoutView() {
     <SurfaceEntrance className="flex flex-col gap-gutter-xl">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div className="flex items-center gap-3">
-          <h1 className="font-headline text-headline-lg text-light-on-surface">
+          <h1 className="font-headline text-headline-md sm:text-headline-lg text-light-on-surface">
             Carrinho de Compras
           </h1>
           <span className="font-body text-body-md text-light-on-surface-variant tabular-nums">

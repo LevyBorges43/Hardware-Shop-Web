@@ -109,7 +109,7 @@ export function SellerProductFormView({ existingProduct }: SellerProductFormView
             {existingProduct ? 'Editar Produto' : 'Novo Produto'}
           </span>
         </nav>
-        <h1 className="font-headline text-headline-lg text-light-on-surface">
+        <h1 className="font-headline text-headline-md sm:text-headline-lg text-light-on-surface">
           {existingProduct ? 'Editar Produto' : 'Cadastrar Produto'}
         </h1>
       </div>
@@ -272,7 +272,7 @@ export function SellerProductFormView({ existingProduct }: SellerProductFormView
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, height: 0, overflow: 'hidden' }}
                   transition={MOTION_TRANSITION.surfaceEnter}
-                  className="grid grid-cols-12 gap-3 items-center"
+                  className="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-3 items-center p-2.5 sm:p-0 rounded sm:rounded-none border border-light-outline-variant sm:border-0 bg-light-surface-container-low sm:bg-transparent"
                 >
                   <input
                     type="text"
@@ -280,25 +280,27 @@ export function SellerProductFormView({ existingProduct }: SellerProductFormView
                     onChange={(e) => handleUpdateSpec(spec.id, 'key', e.target.value)}
                     placeholder="Ex.: Memória"
                     aria-label={`Chave da especificação ${idx + 1}`}
-                    className="col-span-5 h-10 px-3 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary"
+                    className="sm:col-span-5 h-10 px-3 rounded bg-light-surface-container-lowest sm:bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary"
                   />
-                  <input
-                    type="text"
-                    value={spec.value}
-                    onChange={(e) => handleUpdateSpec(spec.id, 'value', e.target.value)}
-                    placeholder="Ex.: 12GB GDDR6X"
-                    aria-label={`Valor da especificação ${idx + 1}`}
-                    className="col-span-6 h-10 px-3 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary"
-                  />
-                  <button
-                    type="button"
-                    disabled={specs.length <= 1}
-                    onClick={() => handleRemoveSpec(spec.id)}
-                    aria-label={`Remover especificação ${idx + 1}`}
-                    className="col-span-1 h-10 inline-flex items-center justify-center rounded text-light-on-surface-variant hover:text-light-error disabled:opacity-40 transition-colors duration-state-change ease-state-change"
-                  >
-                    <Icon name="delete" size={18} />
-                  </button>
+                  <div className="sm:col-span-7 flex items-center gap-2 sm:grid sm:grid-cols-7 sm:gap-3">
+                    <input
+                      type="text"
+                      value={spec.value}
+                      onChange={(e) => handleUpdateSpec(spec.id, 'value', e.target.value)}
+                      placeholder="Ex.: 12GB GDDR6X"
+                      aria-label={`Valor da especificação ${idx + 1}`}
+                      className="flex-1 sm:col-span-6 h-10 px-3 rounded bg-light-surface-container-lowest sm:bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary"
+                    />
+                    <button
+                      type="button"
+                      disabled={specs.length <= 1}
+                      onClick={() => handleRemoveSpec(spec.id)}
+                      aria-label={`Remover especificação ${idx + 1}`}
+                      className="w-10 sm:w-auto sm:col-span-1 h-10 inline-flex items-center justify-center rounded text-light-on-surface-variant hover:text-light-error disabled:opacity-40 transition-colors duration-state-change ease-state-change shrink-0"
+                    >
+                      <Icon name="delete" size={18} />
+                    </button>
+                  </div>
                 </motion.div>
               ))}
             </AnimatePresence>

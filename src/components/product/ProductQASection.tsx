@@ -110,7 +110,7 @@ export function ProductQASection({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={MOTION_TRANSITION.surfaceEnter}
-              className="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-6 flex flex-col gap-gutter-md"
+              className="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-4 sm:p-6 flex flex-col gap-gutter-md"
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="flex flex-col gap-1 flex-1">
@@ -185,7 +185,7 @@ export function ProductQASection({
               </div>
 
               {question.answer && (
-                <div className="ml-6 pl-4 border-l-2 border-light-outline-variant flex items-start justify-between gap-4">
+                <div className="ml-3 sm:ml-6 pl-3.5 sm:pl-4 border-l-2 border-light-outline-variant flex flex-col sm:flex-row items-start justify-between gap-3 sm:gap-4">
                   <div className="flex flex-col gap-1 flex-1">
                     <div className="flex items-center gap-2">
                       <span className="font-title text-title-sm text-light-primary">

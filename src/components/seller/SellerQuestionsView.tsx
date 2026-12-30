@@ -32,7 +32,7 @@ export function SellerQuestionsView() {
   return (
     <div className="flex flex-col gap-gutter-lg max-w-5xl w-full">
       <div className="flex flex-col gap-1">
-        <h1 className="font-headline text-headline-lg text-light-on-surface">Dúvidas Recebidas</h1>
+        <h1 className="font-headline text-headline-md sm:text-headline-lg text-light-on-surface">Dúvidas Recebidas</h1>
         <p className="font-body text-body-md text-light-on-surface-variant tabular-nums">
           {state.questions.length} perguntas nos seus anúncios
         </p>

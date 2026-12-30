@@ -17,7 +17,7 @@ export function SellerProductsView() {
     <div className="flex flex-col gap-gutter-lg max-w-6xl w-full">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <h1 className="font-headline text-headline-lg text-light-on-surface">Meus Produtos</h1>
+          <h1 className="font-headline text-headline-md sm:text-headline-lg text-light-on-surface">Meus Produtos</h1>
           <p className="font-body text-body-md text-light-on-surface-variant tabular-nums">
             {Math.max(state.products.length, CATALOG_TOTAL_ADVERTISED_COUNT)} anúncios ativos no
             catálogo

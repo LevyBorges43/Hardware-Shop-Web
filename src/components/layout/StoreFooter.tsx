@@ -12,7 +12,7 @@ const FOOTER_LINKS = [
 export function StoreFooter() {
   return (
     <footer className="bg-light-surface-container-lowest border-t border-light-outline-variant mt-auto">
-      <div className="max-w-[1360px] mx-auto px-6 lg:px-page-margin py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-page-margin py-6 sm:py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-2.5">
           <span className="font-headline text-title-sm text-light-on-surface">Hardware Shop</span>
           <span className="font-body text-body-sm text-light-on-surface-variant">© 2026</span>
