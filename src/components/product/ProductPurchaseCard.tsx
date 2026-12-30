@@ -69,19 +69,23 @@ export function ProductPurchaseCard({ product, onAddToCart }: ProductPurchaseCar
             <Icon name="remove" size={18} />
           </button>
 
-          <AnimatePresence mode="popLayout" initial={false}>
-            <motion.span
-              key={quantity}
-              initial={{ opacity: 0, y: -4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 4 }}
-              transition={MOTION_TRANSITION.stateChange}
-              className="w-10 text-center font-label text-label-lg text-light-on-surface tabular-nums"
-              data-testid="detail-quantity-value"
-            >
-              {quantity}
-            </motion.span>
-          </AnimatePresence>
+          <span
+            aria-live="polite"
+            data-testid="detail-quantity-value"
+            className="w-10 inline-flex items-center justify-center font-label text-label-lg text-light-on-surface tabular-nums"
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={quantity}
+                initial={{ opacity: 0, y: -4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 4 }}
+                transition={MOTION_TRANSITION.stateChange}
+              >
+                {quantity}
+              </motion.span>
+            </AnimatePresence>
+          </span>
 
           <button
             type="button"

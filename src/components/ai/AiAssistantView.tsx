@@ -34,7 +34,7 @@ export function AiAssistantView({ replyDelayMs = 550 }: AiAssistantViewProps) {
     state.chatSessions[0];
 
   useEffect(() => {
-    feedEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    feedEndRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
   }, [activeSession?.messages.length, isThinking]);
 
   const sendPrompt = async (rawPrompt: string) => {
