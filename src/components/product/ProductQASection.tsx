@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import type { ProductQuestion } from '@/domain/types';
 import { validateQuestionText } from '@/domain/validation';
 import { paginateItems } from '@/domain/catalog';
-import { Button, Pagination } from '@/components/ui';
+import { Button, Icon, Pagination } from '@/components/ui';
 import { MOTION_TRANSITION } from '@/lib/motion';
 
 export interface ProductQASectionProps {
@@ -67,7 +67,7 @@ export function ProductQASection({
 
       <form
         onSubmit={handleSubmit}
-        className="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-6 flex flex-col gap-gutter-md"
+        className="bg-light-surface-container-lowest rounded-md border border-light-outline-variant shadow-card p-5 sm:p-6 flex flex-col gap-gutter-md"
       >
         <label htmlFor="qa-content" className="font-label text-label-lg text-light-on-surface">
           Tire sua dúvida com o vendedor
@@ -77,13 +77,14 @@ export function ProductQASection({
           name="content"
           rows={3}
           maxLength={500}
+          aria-invalid={error ? 'true' : undefined}
           value={content}
           onChange={(event) => {
             setContent(event.target.value);
             if (error) setError(null);
           }}
           placeholder="Pergunte sobre compatibilidade com sua fonte, dimensões no gabinete ou garantia..."
-          className="w-full rounded bg-light-surface-container-low text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md border border-light-outline-variant p-3 focus:bg-light-surface-container-lowest focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary transition-colors duration-state-change ease-state-change"
+          className="w-full rounded bg-light-surface-container-low text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md border border-light-outline-variant p-3 focus:bg-light-surface-container-lowest focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/20 transition-colors duration-state-change ease-state-change"
         />
         {error && (
           <p role="alert" className="font-body text-body-sm text-light-error">
@@ -110,7 +111,7 @@ export function ProductQASection({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={MOTION_TRANSITION.surfaceEnter}
-              className="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-4 sm:p-6 flex flex-col gap-gutter-md"
+              className="bg-light-surface-container-lowest rounded-md border border-light-outline-variant shadow-card p-4 sm:p-6 flex flex-col gap-gutter-md"
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="flex flex-col gap-1 flex-1">
@@ -130,7 +131,7 @@ export function ProductQASection({
                         maxLength={500}
                         value={editQuestionDraft}
                         onChange={(e) => setEditQuestionDraft(e.target.value)}
-                        className="w-full rounded bg-light-surface-container-low text-light-on-surface font-body text-body-md border border-light-outline-variant p-2.5 focus:bg-light-surface-container-lowest focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary"
+                        className="w-full rounded bg-light-surface-container-low text-light-on-surface font-body text-body-md border border-light-outline-variant p-2.5 focus:bg-light-surface-container-lowest focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/20"
                       />
                       <div className="flex items-center gap-2">
                         <Button
@@ -155,7 +156,7 @@ export function ProductQASection({
                       </div>
                     </div>
                   ) : (
-                    <p className="font-body text-body-md text-light-on-surface text-pretty">
+                    <p className="font-body text-body-md text-light-on-surface text-pretty max-w-prose">
                       {question.content}
                     </p>
                   )}
@@ -169,14 +170,14 @@ export function ProductQASection({
                         setEditingQuestionId(question.id);
                         setEditQuestionDraft(question.content);
                       }}
-                      className="font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change"
+                      className="font-label text-label-md text-light-on-surface-variant hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded px-1 transition-colors duration-state-change ease-state-change"
                     >
                       Editar
                     </button>
                     <button
                       type="button"
                       onClick={() => onDeleteQuestion(question.id)}
-                      className="font-label text-label-md text-light-error hover:underline"
+                      className="font-label text-label-md text-light-error hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-error rounded px-1"
                     >
                       Excluir
                     </button>
@@ -185,9 +186,10 @@ export function ProductQASection({
               </div>
 
               {question.answer && (
-                <div className="ml-3 sm:ml-6 pl-3.5 sm:pl-4 border-l-2 border-light-outline-variant flex flex-col sm:flex-row items-start justify-between gap-3 sm:gap-4">
-                  <div className="flex flex-col gap-1 flex-1">
-                    <div className="flex items-center gap-2">
+                <div className="rounded bg-light-surface-container-low border border-light-outline-variant/70 p-4 flex flex-col sm:flex-row items-start justify-between gap-3 sm:gap-4">
+                  <div className="flex flex-col gap-1.5 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Icon name="storefront" size={16} className="text-light-primary shrink-0" />
                       <span className="font-title text-title-sm text-light-primary">
                         {question.answer.authorName}
                       </span>
@@ -203,7 +205,7 @@ export function ProductQASection({
                           maxLength={500}
                           value={editAnswerDraft}
                           onChange={(e) => setEditAnswerDraft(e.target.value)}
-                          className="w-full rounded bg-light-surface-container-low text-light-on-surface font-body text-body-md border border-light-outline-variant p-2.5 focus:bg-light-surface-container-lowest focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary"
+                          className="w-full rounded bg-light-surface-container-lowest text-light-on-surface font-body text-body-md border border-light-outline-variant p-2.5 focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/20"
                         />
                         <div className="flex items-center gap-2">
                           <Button
@@ -228,7 +230,7 @@ export function ProductQASection({
                         </div>
                       </div>
                     ) : (
-                      <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
+                      <p className="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
                         {question.answer.content}
                       </p>
                     )}
@@ -242,14 +244,14 @@ export function ProductQASection({
                           setEditingAnswerQuestionId(question.id);
                           setEditAnswerDraft(question.answer?.content ?? '');
                         }}
-                        className="font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change"
+                        className="font-label text-label-md text-light-on-surface-variant hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded px-1 transition-colors duration-state-change ease-state-change"
                       >
                         Editar
                       </button>
                       <button
                         type="button"
                         onClick={() => onDeleteAnswer(question.id)}
-                        className="font-label text-label-md text-light-error hover:underline"
+                        className="font-label text-label-md text-light-error hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-error rounded px-1"
                       >
                         Excluir
                       </button>
@@ -262,10 +264,10 @@ export function ProductQASection({
         </AnimatePresence>
       </div>
 
-      {questions.length > 0 && (
+      {paginated.totalPages > 1 && (
         <Pagination
           currentPage={paginated.currentPage}
-          totalPages={Math.max(2, paginated.totalPages)}
+          totalPages={paginated.totalPages}
           onPageChange={setPage}
           ariaLabel="Paginação de perguntas"
           compact

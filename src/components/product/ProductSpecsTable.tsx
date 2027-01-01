@@ -12,14 +12,17 @@ export function ProductSpecsTable({ specs }: ProductSpecsTableProps) {
         Especificações Técnicas
       </h2>
 
-      <div className="bg-light-surface-container-lowest rounded-md border border-light-outline-variant overflow-hidden">
+      <div className="bg-light-surface-container-lowest rounded-md border border-light-outline-variant shadow-card overflow-hidden">
         <table className="w-full text-left border-collapse">
-          <tbody className="divide-y divide-light-outline-variant">
+          <tbody className="divide-y divide-light-outline-variant/80">
             {specs.map((spec) => (
-              <tr key={spec.id} className="bg-light-surface-container-lowest">
+              <tr
+                key={spec.id}
+                className="bg-light-surface-container-lowest hover:bg-light-surface-container-low/40 transition-colors duration-state-change"
+              >
                 <th
                   scope="row"
-                  className="w-2/5 sm:w-1/3 px-4 sm:px-6 py-3.5 font-label text-label-md sm:text-label-lg text-light-on-surface-variant bg-light-surface-container-low"
+                  className="w-2/5 sm:w-1/3 px-4 sm:px-6 py-3.5 font-label text-label-md sm:text-label-lg text-light-on-surface-variant bg-light-surface-container-low/80 border-r border-light-outline-variant/60"
                 >
                   {spec.key}
                 </th>

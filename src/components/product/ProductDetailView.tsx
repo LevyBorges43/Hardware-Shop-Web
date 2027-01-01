@@ -51,14 +51,14 @@ export function ProductDetailView({ slug }: ProductDetailViewProps) {
       <nav aria-label="Navegação estrutural" className="flex flex-wrap items-center gap-2 text-light-on-surface-variant">
         <Link
           href="/"
-          className="font-body text-body-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change"
+          className="font-body text-body-md text-light-on-surface-variant hover:text-light-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded px-0.5 transition-colors duration-state-change ease-state-change"
         >
           Início
         </Link>
         <Icon name="chevron_right" size={16} />
         <Link
           href="/"
-          className="font-body text-body-md text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change"
+          className="font-body text-body-md text-light-on-surface-variant hover:text-light-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded px-0.5 transition-colors duration-state-change ease-state-change"
         >
           {product.category}
         </Link>

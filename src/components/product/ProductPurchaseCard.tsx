@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import type { Product } from '@/domain/types';
 import { formatBRL, formatStockStatus } from '@/domain/formatters';
-import { Badge, Button, Icon } from '@/components/ui';
+import { Badge, Button, Icon, SpecChip } from '@/components/ui';
 import { MOTION_TRANSITION } from '@/lib/motion';
 
 export interface ProductPurchaseCardProps {
@@ -30,7 +30,7 @@ export function ProductPurchaseCard({ product, onAddToCart }: ProductPurchaseCar
   };
 
   return (
-    <div className="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-5 sm:p-gutter-xl flex flex-col gap-gutter-lg">
+    <div className="bg-light-surface-container-lowest rounded-md border border-light-outline-variant shadow-card p-5 sm:p-gutter-xl flex flex-col gap-gutter-lg">
       <div className="flex flex-col gap-gutter-sm">
         <div className="flex items-center justify-between gap-4">
           <Badge variant="category">{product.category}</Badge>
@@ -41,8 +41,16 @@ export function ProductPurchaseCard({ product, onAddToCart }: ProductPurchaseCar
           {product.name}
         </h1>
 
-        <div className="flex items-center gap-3 pt-1">
-          <span className="font-headline text-headline-md text-light-on-surface tabular-nums">
+        {product.highlightSpecs.length > 0 && (
+          <div className="flex flex-wrap gap-1.5 pt-0.5">
+            {product.highlightSpecs.map((spec) => (
+              <SpecChip key={spec} label={spec} />
+            ))}
+          </div>
+        )}
+
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 pt-2">
+          <span className="font-headline text-headline-md text-light-on-surface tabular-nums whitespace-nowrap">
             {formatBRL(product.price)}
           </span>
           <span className="font-body text-body-sm text-light-on-surface-variant tabular-nums">
@@ -55,10 +63,10 @@ export function ProductPurchaseCard({ product, onAddToCart }: ProductPurchaseCar
         {product.description}
       </p>
 
-      <div className="h-px bg-light-outline-variant" aria-hidden="true" />
+      <div className="h-px bg-light-outline-variant/80" aria-hidden="true" />
 
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-md">
-        <div className="inline-flex items-center justify-between border border-light-outline-variant rounded bg-light-surface-container-lowest h-11 px-1">
+        <div className="inline-flex items-center justify-between border border-light-outline-variant rounded bg-light-surface-container-lowest h-11 px-1 shadow-card">
           <button
             type="button"
             aria-label="Diminuir quantidade"
@@ -110,8 +118,11 @@ export function ProductPurchaseCard({ product, onAddToCart }: ProductPurchaseCar
         </Button>
       </div>
 
-      <div className="flex items-center justify-between pt-2 border-t border-light-outline-variant text-light-on-surface-variant">
-        <span className="font-body text-body-sm">Vendido por {product.sellerName}</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-light-outline-variant/80 text-light-on-surface-variant">
+        <span className="inline-flex items-center gap-1.5 font-body text-body-sm">
+          <Icon name="storefront" size={16} />
+          <span>Vendido por {product.sellerName}</span>
+        </span>
         <span className="font-body text-body-sm tabular-nums">
           Cadastrado em {product.createdAt}
         </span>
