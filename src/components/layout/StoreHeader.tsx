@@ -52,21 +52,21 @@ export function StoreHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-page-margin h-16 flex items-center justify-between gap-3 sm:gap-4 lg:gap-6">
+    <header className="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant shadow-card">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-page-margin h-16 flex items-center justify-between gap-3 sm:gap-4 lg:gap-5">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 sm:gap-2.5 shrink-0 text-light-on-surface hover:text-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded"
+          className="inline-flex items-center gap-2 sm:gap-2.5 shrink-0 text-light-on-surface hover:text-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 rounded"
         >
-          <span className="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary">
+          <span className="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary shadow-card">
             <Icon name="memory" size={18} />
           </span>
-          <span className="font-headline text-title-md sm:text-title-lg text-light-on-surface">
+          <span className="font-headline text-title-md sm:text-title-lg text-light-on-surface tracking-tight">
             Hardware Shop
           </span>
         </Link>
 
-        <div className="flex-1 max-w-xl hidden sm:block">
+        <div className="flex-1 min-w-0 max-w-xl hidden sm:block">
           <SearchBar
             value={state.searchQuery}
             onChange={handleSearchChange}
@@ -74,15 +74,29 @@ export function StoreHeader() {
           />
         </div>
 
-        <nav aria-label="Ações da conta" className="flex items-center gap-2.5 lg:gap-3 shrink-0">
+        <nav aria-label="Ações da conta" className="flex items-center gap-1.5 sm:gap-2 lg:gap-2.5 shrink-0">
+          <Link
+            href="/assistente-ia"
+            aria-current={isAiActive ? 'page' : undefined}
+            aria-label="Assistente IA"
+            className={cn(
+              'md:hidden inline-flex items-center justify-center w-10 h-10 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change',
+              isAiActive
+                ? 'bg-light-secondary-container text-light-primary'
+                : 'text-light-primary bg-light-surface-container-low hover:bg-light-secondary-container/70'
+            )}
+          >
+            <Icon name="smart_toy" size={20} />
+          </Link>
+
           <Link
             href="/assistente-ia"
             aria-current={isAiActive ? 'page' : undefined}
             className={cn(
-              'hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary',
+              'hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary',
               isAiActive
-                ? 'bg-light-surface-container text-light-primary'
-                : 'text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low'
+                ? 'bg-light-secondary-container/70 text-light-primary font-semibold'
+                : 'text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low'
             )}
           >
             <Icon name="smart_toy" size={16} />
@@ -91,12 +105,12 @@ export function StoreHeader() {
 
           <Link
             href="/vendedor/produtos"
-            className="hidden lg:inline-flex items-center px-3 py-1.5 rounded font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+            className="hidden lg:inline-flex items-center px-2.5 py-1.5 rounded font-label text-label-lg whitespace-nowrap text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
           >
             Painel do Vendedor
           </Link>
 
-          <div className="hidden md:block w-px h-5 bg-light-outline-variant" aria-hidden="true" />
+          <div className="hidden md:block w-px h-5 bg-light-outline-variant mx-0.5" aria-hidden="true" />
 
           <div className="relative inline-flex">
             <Link
@@ -106,8 +120,8 @@ export function StoreHeader() {
               className={cn(
                 'relative inline-flex items-center justify-center w-10 h-10 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change',
                 isNotificationsActive
-                  ? 'bg-light-surface-container text-light-primary'
-                  : 'bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface'
+                  ? 'bg-light-secondary-container/70 text-light-primary'
+                  : 'bg-transparent text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface'
               )}
             >
               <Icon name="notifications" size={20} />
@@ -121,7 +135,12 @@ export function StoreHeader() {
             <Link
               href="/carrinho"
               aria-label={`Carrinho com ${totalItems} ${totalItems === 1 ? 'item' : 'itens'}`}
-              className="relative inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change"
+              className={cn(
+                'relative inline-flex items-center justify-center w-10 h-10 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change',
+                pathname === '/carrinho'
+                  ? 'bg-light-secondary-container/70 text-light-primary'
+                  : 'bg-transparent text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface'
+              )}
             >
               <Icon name="shopping_cart" size={20} />
             </Link>
@@ -166,9 +185,9 @@ export function StoreHeader() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 4, scale: 0.98 }}
                   transition={MOTION_TRANSITION.surfaceEnter}
-                  className="absolute right-0 mt-2 w-56 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-card-hover p-1.5 z-40"
+                  className="absolute right-0 mt-2 w-60 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-popover p-1.5 z-40"
                 >
-                  <div className="px-3 py-2 border-b border-light-outline-variant mb-1">
+                  <div className="px-3 py-2.5 border-b border-light-outline-variant mb-1">
                     <p className="font-title text-title-sm text-light-on-surface truncate">
                       {state.user.name}
                     </p>
@@ -189,7 +208,7 @@ export function StoreHeader() {
                       href={item.href}
                       role="menuitem"
                       onClick={() => setMenuOpen(false)}
-                      className="flex items-center gap-2.5 px-3 py-2 rounded font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change"
+                      className="flex items-center gap-2.5 px-3 py-2 rounded font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change"
                     >
                       <Icon name={item.icon} size={16} />
                       <span>{item.label}</span>
@@ -202,7 +221,7 @@ export function StoreHeader() {
                     href="/login"
                     role="menuitem"
                     onClick={() => setMenuOpen(false)}
-                    className="flex items-center gap-2.5 px-3 py-2 rounded font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors duration-state-change ease-state-change"
+                    className="flex items-center gap-2.5 px-3 py-2 rounded font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change"
                   >
                     <Icon name="login" size={16} />
                     <span>Entrar / Trocar conta</span>
