@@ -68,7 +68,7 @@ export function AdminAiConfigView() {
           </p>
         </div>
 
-        <label className="inline-flex items-center gap-3 px-4 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant cursor-pointer shrink-0 select-none">
+        <label className="inline-flex items-center gap-3 px-4 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-card cursor-pointer shrink-0 select-none focus-within:ring-2 focus-within:ring-light-primary focus-within:ring-offset-2">
           <span className="font-label text-label-md text-light-on-surface">
             Assistente ativo na loja
           </span>
@@ -98,7 +98,7 @@ export function AdminAiConfigView() {
         <form
           noValidate
           onSubmit={handleSubmit}
-          className="lg:col-span-8 bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-6 flex flex-col gap-gutter-lg"
+          className="lg:col-span-8 bg-light-surface-container-lowest rounded-md border border-light-outline-variant shadow-card p-6 flex flex-col gap-gutter-lg"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
             <div className="sm:col-span-2 flex flex-col gap-1.5">
@@ -268,7 +268,7 @@ export function AdminAiConfigView() {
 
         <aside
           aria-label="Ferramentas do agente"
-          className="lg:col-span-4 bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-6 flex flex-col gap-gutter-lg"
+          className="lg:col-span-4 bg-light-surface-container-lowest rounded-md border border-light-outline-variant shadow-card p-6 flex flex-col gap-gutter-lg"
         >
           <div className="flex flex-col gap-1">
             <h2 className="font-headline text-title-lg text-light-on-surface">
