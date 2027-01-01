@@ -29,7 +29,7 @@ export function ChatSidebar({
 
   return (
     <aside aria-label="Conversas e carrinho" className="flex flex-col gap-gutter-lg">
-      <section className="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-4 flex flex-col gap-gutter-md">
+      <section className="bg-light-surface-container-lowest rounded-md border border-light-outline-variant shadow-card p-4 flex flex-col gap-gutter-md">
         <Button variant="primary" fullWidth onClick={onNewSession}>
           + Nova conversa
         </Button>
@@ -50,7 +50,7 @@ export function ChatSidebar({
                 className={cn(
                   'relative w-full text-left px-3 py-2.5 rounded flex items-center gap-2.5 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary',
                   isActive
-                    ? 'text-light-primary'
+                    ? 'text-light-primary font-semibold'
                     : 'text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface'
                 )}
               >
@@ -58,7 +58,7 @@ export function ChatSidebar({
                   <motion.span
                     layoutId="active-chat-session"
                     transition={MOTION_TRANSITION.surfaceEnter}
-                    className="absolute inset-0 rounded bg-light-surface-container"
+                    className="absolute inset-0 rounded bg-light-secondary-container/70"
                     aria-hidden="true"
                   />
                 )}
@@ -78,7 +78,7 @@ export function ChatSidebar({
 
       <section
         aria-label="Resumo do carrinho atual"
-        className="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-4 flex flex-col gap-3"
+        className="bg-light-surface-container-lowest rounded-md border border-light-outline-variant shadow-card p-4 flex flex-col gap-3"
       >
         <div className="flex items-center justify-between">
           <span className="font-headline text-title-sm text-light-on-surface">Carrinho atual</span>
@@ -132,7 +132,7 @@ export function ChatSidebar({
 
         <Link
           href="/carrinho"
-          className="w-full h-9 inline-flex items-center justify-center rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:border-light-primary hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change"
+          className="w-full h-9 inline-flex items-center justify-center rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant shadow-card hover:border-light-primary hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change"
         >
           Ir para o carrinho
         </Link>

@@ -40,7 +40,7 @@ export function PendingActionCard({ action, onConfirm, onCancel }: PendingAction
       animate={{ opacity: 1, y: 0 }}
       transition={MOTION_TRANSITION.surfaceEnter}
       aria-label="Confirmação de adição em lote ao carrinho"
-      className="bg-light-surface-container-low rounded-md border border-light-outline-variant overflow-hidden"
+      className="bg-light-surface-container-low rounded-md border border-light-outline-variant shadow-card overflow-hidden"
     >
       <div className="px-4 sm:px-5 py-3.5 bg-light-surface-container border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
@@ -132,12 +132,12 @@ export function PendingActionCard({ action, onConfirm, onCancel }: PendingAction
         ))}
       </motion.div>
 
-      <div className="px-4 sm:px-5 py-4 bg-light-surface-container-low border-t border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-baseline gap-2.5">
-          <span className="font-label text-label-md text-light-on-surface-variant">
+      <div className="px-4 sm:px-5 py-4 bg-light-surface-container-low border-t border-light-outline-variant flex flex-col gap-3.5">
+        <div className="flex items-baseline justify-between gap-3">
+          <span className="font-label text-label-md text-light-on-surface-variant whitespace-nowrap">
             Valor total da build:
           </span>
-          <span className="font-headline text-headline-sm text-light-on-surface tabular-nums">
+          <span className="font-headline text-headline-sm text-light-on-surface tabular-nums whitespace-nowrap">
             {formatBRL(total)}
           </span>
         </div>
@@ -150,12 +150,12 @@ export function PendingActionCard({ action, onConfirm, onCancel }: PendingAction
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
               transition={MOTION_TRANSITION.stateChange}
-              className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto"
+              className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center sm:justify-end gap-2.5 sm:gap-3 w-full"
             >
-              <Button variant="secondary" onClick={onCancel} className="w-full sm:w-auto">
+              <Button variant="secondary" onClick={onCancel} className="w-full sm:w-auto whitespace-nowrap">
                 Cancelar
               </Button>
-              <Button variant="primary" onClick={onConfirm} className="px-5 w-full sm:w-auto">
+              <Button variant="primary" onClick={onConfirm} className="px-5 w-full sm:w-auto whitespace-nowrap">
                 Confirmar e adicionar tudo ao carrinho
               </Button>
             </motion.div>
@@ -165,7 +165,7 @@ export function PendingActionCard({ action, onConfirm, onCancel }: PendingAction
               initial={{ opacity: 0, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
               transition={MOTION_TRANSITION.surfaceEnter}
-              className="flex items-center gap-3"
+              className="flex flex-wrap items-center justify-between gap-3"
             >
               <span className="font-label text-label-md text-success inline-flex items-center gap-1.5">
                 <Icon name="check_circle" size={16} />

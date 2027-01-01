@@ -118,7 +118,7 @@ export function AiAssistantView({ replyDelayMs = 550 }: AiAssistantViewProps) {
 
       <section
         aria-label="Chat com Assistente de IA"
-        className="order-1 lg:order-2 lg:col-span-9 bg-light-surface-container-lowest rounded-md border border-light-outline-variant flex flex-col overflow-hidden"
+        className="order-1 lg:order-2 lg:col-span-9 bg-light-surface-container-lowest rounded-md border border-light-outline-variant shadow-card flex flex-col overflow-hidden"
       >
         <div className="px-4 sm:px-6 py-4 bg-light-surface-container-low border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -172,7 +172,7 @@ export function AiAssistantView({ replyDelayMs = 550 }: AiAssistantViewProps) {
                       exit="exit"
                       className="flex justify-end"
                     >
-                      <div className="bg-light-surface-container text-light-on-surface rounded-md px-4 py-3 max-w-2xl border border-light-outline-variant">
+                      <div className="bg-light-secondary-container/45 text-light-on-surface rounded-md px-4 py-3 max-w-2xl border border-light-secondary/20">
                         <p className="font-body text-body-md text-pretty">{message.content}</p>
                       </div>
                     </motion.div>
@@ -244,7 +244,7 @@ export function AiAssistantView({ replyDelayMs = 550 }: AiAssistantViewProps) {
                 whileTap={{ scale: 0.97 }}
                 transition={MOTION_TRANSITION.stateChange}
                 onClick={() => void sendPrompt(suggestion)}
-                className="inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:border-light-primary hover:text-light-primary font-label text-label-sm transition-colors duration-state-change ease-state-change disabled:opacity-50"
+                className="inline-flex items-center px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant shadow-card hover:border-light-primary hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary font-label text-label-sm transition-colors duration-state-change ease-state-change disabled:opacity-50"
               >
                 {suggestion}
               </motion.button>
@@ -263,7 +263,7 @@ export function AiAssistantView({ replyDelayMs = 550 }: AiAssistantViewProps) {
                   ? 'Pergunte sobre compatibilidade, preços em estoque ou peça uma nova build...'
                   : 'O assistente está pausado nas configurações administrativas.'
               }
-              className="flex-1 min-w-0 h-11 px-3.5 sm:px-4 rounded bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md border border-light-outline-variant focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary disabled:opacity-60"
+              className="flex-1 min-w-0 h-11 px-3.5 sm:px-4 rounded bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md border border-light-outline-variant focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/20 disabled:opacity-60 transition-colors duration-state-change"
             />
             <Button
               type="submit"
