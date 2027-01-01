@@ -37,11 +37,11 @@ export function Pagination({
         disabled={!canGoPrev}
         onClick={() => canGoPrev && onPageChange(currentPage - 1)}
         className={cn(
-          'inline-flex items-center justify-center gap-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary',
+          'inline-flex items-center justify-center gap-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label shadow-card transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2',
           navPadding,
           canGoPrev
             ? 'text-light-on-surface hover:border-light-outline hover:bg-light-surface-container-low'
-            : 'text-light-on-surface-variant opacity-50 cursor-not-allowed'
+            : 'text-light-on-surface-variant opacity-50 cursor-not-allowed shadow-none'
         )}
       >
         {showIcons && <Icon name="chevron_left" size={18} />}
@@ -57,10 +57,10 @@ export function Pagination({
             aria-current={isCurrent ? 'page' : undefined}
             onClick={() => onPageChange(page)}
             className={cn(
-              'inline-flex items-center justify-center rounded font-label tabular-nums transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary',
+              'inline-flex items-center justify-center rounded font-label tabular-nums transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2',
               buttonSize,
               isCurrent
-                ? 'bg-light-primary text-light-on-primary'
+                ? 'bg-light-primary text-light-on-primary shadow-card'
                 : 'bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:border-light-outline hover:bg-light-surface-container-low'
             )}
           >
@@ -74,11 +74,11 @@ export function Pagination({
         disabled={!canGoNext}
         onClick={() => canGoNext && onPageChange(currentPage + 1)}
         className={cn(
-          'inline-flex items-center justify-center gap-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary',
+          'inline-flex items-center justify-center gap-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label shadow-card transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2',
           navPadding,
           canGoNext
             ? 'text-light-on-surface hover:border-light-outline hover:bg-light-surface-container-low'
-            : 'text-light-on-surface-variant opacity-50 cursor-not-allowed'
+            : 'text-light-on-surface-variant opacity-50 cursor-not-allowed shadow-none'
         )}
       >
         <span>Próxima</span>

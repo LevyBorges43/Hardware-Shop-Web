@@ -25,17 +25,17 @@ export interface BadgeProps {
 
 const VARIANT_STYLES: Record<Exclude<BadgeVariant, 'numeric' | 'dot'>, string> = {
   category:
-    'inline-flex items-center px-2 py-0.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm',
+    'inline-flex items-center px-2.5 py-0.5 rounded-sm bg-light-surface-container-lowest/95 text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm whitespace-nowrap shrink-0',
   success:
-    'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-sm tabular-nums',
+    'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-success-container text-on-success-container border border-success/15 font-label text-label-sm tabular-nums whitespace-nowrap shrink-0',
   warning:
-    'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums',
+    'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-warning-container text-on-warning-container border border-warning/20 font-label text-label-sm tabular-nums whitespace-nowrap shrink-0',
   error:
-    'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-light-error-container text-light-on-error-container font-label text-label-sm tabular-nums',
+    'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-light-error-container text-light-on-error-container border border-light-error/20 font-label text-label-sm tabular-nums whitespace-nowrap shrink-0',
   secondary:
-    'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm tabular-nums',
+    'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container border border-light-secondary/15 font-label text-label-sm tabular-nums whitespace-nowrap shrink-0',
   neutral:
-    'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums',
+    'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant/60 font-label text-label-sm tabular-nums whitespace-nowrap shrink-0',
 };
 
 export function Badge({

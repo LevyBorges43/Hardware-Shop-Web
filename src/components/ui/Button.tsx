@@ -17,20 +17,20 @@ export interface ButtonProps extends Omit<HTMLMotionProps<'button'>, 'children'>
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:ring-light-primary focus-visible:ring-offset-2',
+    'bg-light-primary text-light-on-primary shadow-card hover:bg-light-primary-container hover:shadow-card-hover focus-visible:ring-light-primary focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface-container-lowest',
   secondary:
-    'bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:border-light-outline hover:bg-light-surface-container-low focus-visible:ring-light-primary',
+    'bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-card hover:border-light-outline hover:bg-light-surface-container-low focus-visible:ring-light-primary focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface-container-lowest',
   danger:
-    'bg-light-surface-container-lowest text-light-error border border-light-error hover:bg-light-error-container hover:text-light-on-error-container focus-visible:ring-light-error',
-  icon: 'w-10 h-10 p-0 bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:ring-light-primary',
+    'bg-light-surface-container-lowest text-light-error border border-light-error/70 hover:border-light-error hover:bg-light-error-container hover:text-light-on-error-container focus-visible:ring-light-error focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface-container-lowest',
+  icon: 'w-10 h-10 p-0 bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:ring-light-primary focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface-container-lowest',
   ghost:
-    'bg-transparent text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:ring-light-primary',
+    'bg-transparent text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:ring-light-primary focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface-container-lowest',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: 'h-9 px-3.5 text-label-md',
-  md: 'h-10 px-4 text-label-lg',
-  lg: 'h-11 px-6 text-label-lg',
+  sm: 'min-h-[36px] px-3.5 py-1.5 text-label-md',
+  md: 'min-h-[40px] px-4 py-2 text-label-lg',
+  lg: 'min-h-[44px] px-6 py-2.5 text-label-lg',
 };
 
 export function Button({
