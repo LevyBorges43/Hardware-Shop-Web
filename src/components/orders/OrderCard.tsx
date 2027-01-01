@@ -30,11 +30,11 @@ export function OrderCard({ order, totalPrefix, headerActions }: OrderCardProps)
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -6 }}
       transition={MOTION_TRANSITION.surfaceEnter}
-      className="bg-light-surface-container-lowest rounded-md border border-light-outline-variant overflow-hidden"
+      className="bg-light-surface-container-lowest rounded-md border border-light-outline-variant shadow-card overflow-hidden"
     >
-      <div className="px-6 py-4 bg-light-surface-container-low border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-4">
-          <span className="font-mono text-mono-sm text-light-on-surface tabular-nums">
+      <div className="px-4 sm:px-6 py-4 bg-light-surface-container-low border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+          <span className="font-mono text-mono-sm text-light-on-surface tabular-nums font-semibold">
             {order.code}
           </span>
           <span className="font-body text-body-sm text-light-on-surface-variant tabular-nums">
@@ -46,8 +46,8 @@ export function OrderCard({ order, totalPrefix, headerActions }: OrderCardProps)
         <div className="flex flex-wrap items-center gap-3">
           <span
             className={cn(
-              'font-headline text-title-lg tabular-nums',
-              isCancelled ? 'text-light-on-surface-variant' : 'text-light-on-surface',
+              'font-headline text-title-lg tabular-nums whitespace-nowrap',
+              isCancelled ? 'text-light-on-surface-variant line-through' : 'text-light-on-surface',
               headerActions ? 'mr-1' : undefined
             )}
           >
@@ -57,11 +57,11 @@ export function OrderCard({ order, totalPrefix, headerActions }: OrderCardProps)
         </div>
       </div>
 
-      <div className="divide-y divide-light-outline-variant">
+      <div className="divide-y divide-light-outline-variant/80">
         {order.items.map((item) => (
           <div
             key={`${order.id}-${item.productId}`}
-            className="px-6 py-4 flex items-center justify-between gap-4"
+            className="px-4 sm:px-6 py-4 flex items-center justify-between gap-4"
           >
             <div className="flex items-center gap-3.5 min-w-0">
               <div className="w-12 h-10 rounded-sm bg-light-surface-container-low border border-light-outline-variant overflow-hidden shrink-0">
@@ -78,7 +78,7 @@ export function OrderCard({ order, totalPrefix, headerActions }: OrderCardProps)
                 {item.quantity}x
               </span>
             </div>
-            <span className="font-body text-body-md text-light-on-surface tabular-nums shrink-0">
+            <span className="font-body text-body-md text-light-on-surface tabular-nums whitespace-nowrap shrink-0">
               {formatBRL(item.unitPrice * item.quantity)}
             </span>
           </div>

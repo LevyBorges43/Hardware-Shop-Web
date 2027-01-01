@@ -55,7 +55,7 @@ export function AccountView() {
     <AccountShell activeSection="security">
       <section
         id="dados-seguranca"
-        className="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        className="bg-light-surface-container-lowest rounded-md border border-light-outline-variant shadow-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
       >
         <div className="flex items-center gap-4">
           <div className="w-14 h-14 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
@@ -84,7 +84,7 @@ export function AccountView() {
         <form
           noValidate
           onSubmit={handleEmailSubmit}
-          className="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-6 flex flex-col gap-gutter-md"
+          className="bg-light-surface-container-lowest rounded-md border border-light-outline-variant shadow-card p-6 flex flex-col gap-gutter-md"
         >
           <h2 className="font-headline text-title-lg text-light-on-surface">Alterar E-mail</h2>
 
@@ -155,7 +155,7 @@ export function AccountView() {
         <form
           noValidate
           onSubmit={handlePasswordSubmit}
-          className="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-6 flex flex-col gap-gutter-md"
+          className="bg-light-surface-container-lowest rounded-md border border-light-outline-variant shadow-card p-6 flex flex-col gap-gutter-md"
         >
           <h2 className="font-headline text-title-lg text-light-on-surface">Alterar Senha</h2>
 
@@ -231,7 +231,7 @@ export function AccountView() {
 
       <section
         aria-label="Ativar conta de vendedor"
-        className="bg-light-surface-container-low rounded-md border border-light-outline-variant p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-6"
+        className="bg-light-surface-container-low rounded-md border border-light-outline-variant shadow-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-6"
       >
         <div className="flex flex-col gap-1 max-w-xl">
           <h2 className="font-headline text-title-lg text-light-on-surface">Tornar-se Vendedor</h2>

@@ -53,9 +53,9 @@ export function NotificationsView() {
                   aria-selected={selected}
                   onClick={() => setNotifTab(tab.id)}
                   className={cn(
-                    'relative px-3.5 py-1.5 rounded-sm font-label text-label-md transition-colors duration-state-change ease-state-change',
+                    'relative px-3.5 py-1.5 rounded-sm font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change',
                     selected
-                      ? 'text-light-on-surface'
+                      ? 'text-light-on-surface font-semibold'
                       : 'text-light-on-surface-variant hover:text-light-on-surface'
                   )}
                 >
@@ -63,7 +63,7 @@ export function NotificationsView() {
                     <motion.span
                       layoutId="notif-tab-pill"
                       transition={MOTION_TRANSITION.surfaceEnter}
-                      className="absolute inset-0 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant"
+                      className="absolute inset-0 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant shadow-card"
                       aria-hidden="true"
                     />
                   )}
@@ -81,7 +81,7 @@ export function NotificationsView() {
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="bg-light-surface-container-lowest rounded-md border border-light-outline-variant divide-y divide-light-outline-variant"
+            className="bg-light-surface-container-lowest rounded-md border border-light-outline-variant shadow-card divide-y divide-light-outline-variant/80"
           >
             {filteredNotifications.length === 0 ? (
               <div className="p-10 flex flex-col items-center justify-center gap-2 text-center">
@@ -94,17 +94,29 @@ export function NotificationsView() {
               filteredNotifications.map((notification) => (
                 <article
                   key={notification.id}
-                  className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-3"
+                  className={cn(
+                    'p-4 sm:p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-3 transition-colors duration-state-change',
+                    !notification.read && 'bg-light-surface-container-low/45'
+                  )}
                 >
-                  <div className="flex flex-col gap-1.5">
-                    <span className="font-title text-title-sm text-light-on-surface">
-                      {notification.title}
-                    </span>
-                    <p className="font-body text-body-md text-light-on-surface-variant">
-                      {notification.message}
-                    </p>
+                  <div className="flex items-start gap-3">
+                    <span
+                      className={cn(
+                        'w-2 h-2 rounded-full mt-2 shrink-0',
+                        notification.read ? 'bg-light-outline-variant' : 'bg-light-primary'
+                      )}
+                      aria-hidden="true"
+                    />
+                    <div className="flex flex-col gap-1">
+                      <span className="font-title text-title-sm text-light-on-surface">
+                        {notification.title}
+                      </span>
+                      <p className="font-body text-body-md text-light-on-surface-variant max-w-prose">
+                        {notification.message}
+                      </p>
+                    </div>
                   </div>
-                  <span className="font-body text-body-sm text-light-on-surface-variant tabular-nums shrink-0">
+                  <span className="font-body text-body-sm text-light-on-surface-variant tabular-nums shrink-0 pl-5 sm:pl-0">
                     {notification.createdAt}
                   </span>
                 </article>
