@@ -24,15 +24,19 @@ export function CartCheckoutView() {
             {summary.totalItems} {summary.totalItems === 1 ? 'item' : 'itens'}
           </span>
         </div>
-        <Link href="/" className="font-label text-label-lg text-light-primary hover:underline">
-          Continuar comprando
+        <Link
+          href="/"
+          className="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded px-0.5 self-start sm:self-auto"
+        >
+          <Icon name="arrow_back" size={16} />
+          <span>Continuar comprando</span>
         </Link>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
         <section
           aria-label="Itens no carrinho"
-          className="lg:col-span-8 bg-light-surface-container-lowest rounded-md border border-light-outline-variant divide-y divide-light-outline-variant overflow-hidden"
+          className="lg:col-span-8 bg-light-surface-container-lowest rounded-md border border-light-outline-variant shadow-card divide-y divide-light-outline-variant/80 overflow-hidden"
         >
           {state.cartItems.length === 0 ? (
             <div className="p-12 flex flex-col items-center justify-center gap-4 text-center">

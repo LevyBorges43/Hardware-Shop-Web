@@ -54,7 +54,7 @@ export function AuthFormCard() {
   };
 
   return (
-    <div className="w-full max-w-md bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-8 flex flex-col gap-gutter-lg">
+    <div className="w-full max-w-md bg-light-surface-container-lowest rounded-md border border-light-outline-variant shadow-card p-6 sm:p-8 flex flex-col gap-gutter-lg">
       <div
         role="tablist"
         aria-label="Autenticação"
@@ -79,7 +79,7 @@ export function AuthFormCard() {
               className={cn(
                 'relative py-2 rounded-sm font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary',
                 isSelected
-                  ? 'text-light-on-surface'
+                  ? 'text-light-on-surface font-semibold'
                   : 'text-light-on-surface-variant hover:text-light-on-surface'
               )}
             >
@@ -87,7 +87,7 @@ export function AuthFormCard() {
                 <motion.span
                   layoutId="auth-tab-indicator"
                   transition={MOTION_TRANSITION.surfaceEnter}
-                  className="absolute inset-0 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant"
+                  className="absolute inset-0 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant shadow-card"
                   aria-hidden="true"
                 />
               )}
@@ -127,13 +127,14 @@ export function AuthFormCard() {
                 <input
                   id="login-email"
                   type="email"
+                  aria-invalid={loginErrors.email ? 'true' : undefined}
                   value={loginEmail}
                   onChange={(e) => {
                     setLoginEmail(e.target.value);
                     if (loginErrors.email) setLoginErrors((prev) => ({ ...prev, email: undefined }));
                   }}
                   placeholder="levy@exemplo.com.br"
-                  className="w-full h-10 px-3.5 rounded bg-light-surface-container-low text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md border border-light-outline-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary transition-colors duration-state-change ease-state-change"
+                  className="w-full h-10 px-3.5 rounded bg-light-surface-container-low text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md border border-light-outline-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/20 transition-colors duration-state-change ease-state-change"
                 />
                 {loginErrors.email && (
                   <p role="alert" className="font-body text-body-sm text-light-error">
@@ -157,6 +158,7 @@ export function AuthFormCard() {
                 <input
                   id="login-password"
                   type="password"
+                  aria-invalid={loginErrors.password ? 'true' : undefined}
                   value={loginPassword}
                   onChange={(e) => {
                     setLoginPassword(e.target.value);
@@ -164,7 +166,7 @@ export function AuthFormCard() {
                       setLoginErrors((prev) => ({ ...prev, password: undefined }));
                   }}
                   placeholder="••••••"
-                  className="w-full h-10 px-3.5 rounded bg-light-surface-container-low text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md border border-light-outline-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary transition-colors duration-state-change ease-state-change"
+                  className="w-full h-10 px-3.5 rounded bg-light-surface-container-low text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md border border-light-outline-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/20 transition-colors duration-state-change ease-state-change"
                 />
                 {loginErrors.password && (
                   <p role="alert" className="font-body text-body-sm text-light-error">
@@ -178,13 +180,13 @@ export function AuthFormCard() {
               </Button>
             </form>
 
-            <div className="pt-4 border-t border-light-outline-variant flex flex-col gap-2 text-center">
+            <div className="pt-4 border-t border-light-outline-variant/80 flex flex-col gap-2 text-center">
               <p className="font-body text-body-md text-light-on-surface-variant">
                 Ainda não tem conta?
                 <button
                   type="button"
                   onClick={() => setMode('register')}
-                  className="font-label text-label-lg text-light-primary hover:underline ml-1"
+                  className="font-label text-label-lg text-light-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded px-0.5 ml-1"
                 >
                   Criar conta (Nome completo, E-mail e Senha)
                 </button>
@@ -230,6 +232,7 @@ export function AuthFormCard() {
                 <input
                   id="register-name"
                   type="text"
+                  aria-invalid={registerErrors.name ? 'true' : undefined}
                   value={registerName}
                   onChange={(e) => {
                     setRegisterName(e.target.value);
@@ -237,7 +240,7 @@ export function AuthFormCard() {
                       setRegisterErrors((prev) => ({ ...prev, name: undefined }));
                   }}
                   placeholder="Levy Silva"
-                  className="w-full h-10 px-3.5 rounded bg-light-surface-container-low text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md border border-light-outline-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary transition-colors duration-state-change ease-state-change"
+                  className="w-full h-10 px-3.5 rounded bg-light-surface-container-low text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md border border-light-outline-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/20 transition-colors duration-state-change ease-state-change"
                 />
                 {registerErrors.name && (
                   <p role="alert" className="font-body text-body-sm text-light-error">
@@ -256,6 +259,7 @@ export function AuthFormCard() {
                 <input
                   id="register-email"
                   type="email"
+                  aria-invalid={registerErrors.email ? 'true' : undefined}
                   value={registerEmail}
                   onChange={(e) => {
                     setRegisterEmail(e.target.value);
@@ -263,7 +267,7 @@ export function AuthFormCard() {
                       setRegisterErrors((prev) => ({ ...prev, email: undefined }));
                   }}
                   placeholder="levy@exemplo.com.br"
-                  className="w-full h-10 px-3.5 rounded bg-light-surface-container-low text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md border border-light-outline-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary transition-colors duration-state-change ease-state-change"
+                  className="w-full h-10 px-3.5 rounded bg-light-surface-container-low text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md border border-light-outline-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/20 transition-colors duration-state-change ease-state-change"
                 />
                 {registerErrors.email && (
                   <p role="alert" className="font-body text-body-sm text-light-error">
@@ -287,6 +291,7 @@ export function AuthFormCard() {
                 <input
                   id="register-password"
                   type="password"
+                  aria-invalid={registerErrors.password ? 'true' : undefined}
                   value={registerPassword}
                   onChange={(e) => {
                     setRegisterPassword(e.target.value);
@@ -294,7 +299,7 @@ export function AuthFormCard() {
                       setRegisterErrors((prev) => ({ ...prev, password: undefined }));
                   }}
                   placeholder="••••••"
-                  className="w-full h-10 px-3.5 rounded bg-light-surface-container-low text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md border border-light-outline-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary transition-colors duration-state-change ease-state-change"
+                  className="w-full h-10 px-3.5 rounded bg-light-surface-container-low text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md border border-light-outline-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/20 transition-colors duration-state-change ease-state-change"
                 />
                 {registerErrors.password && (
                   <p role="alert" className="font-body text-body-sm text-light-error">
@@ -308,7 +313,7 @@ export function AuthFormCard() {
               </Button>
             </form>
 
-            <div className="pt-4 border-t border-light-outline-variant flex flex-col gap-2 text-center">
+            <div className="pt-4 border-t border-light-outline-variant/80 flex flex-col gap-2 text-center">
               <p className="font-body text-body-sm text-light-on-surface-variant">
                 Novas contas iniciam automaticamente como Cliente.
               </p>
@@ -317,7 +322,7 @@ export function AuthFormCard() {
                 <button
                   type="button"
                   onClick={() => setMode('login')}
-                  className="font-label text-label-lg text-light-primary hover:underline ml-1"
+                  className="font-label text-label-lg text-light-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded px-0.5 ml-1"
                 >
                   Entrar
                 </button>

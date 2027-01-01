@@ -26,20 +26,20 @@ export function CartItemRow({ item, onUpdateQty, onRemove }: CartItemRowProps) {
       transition={MOTION_TRANSITION.surfaceEnter}
       className="p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6"
     >
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-4 min-w-0">
         <Link
           href={`/produtos/${item.slug}`}
-          className="w-24 h-20 rounded bg-light-surface-container-low border border-light-outline-variant overflow-hidden shrink-0"
+          className="w-24 h-20 rounded bg-light-surface-container-low border border-light-outline-variant overflow-hidden shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
         >
           <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
         </Link>
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-1 min-w-0">
           <span className="font-label text-label-sm text-light-on-surface-variant">
             Vendedor: {item.sellerName}
           </span>
           <Link
             href={`/produtos/${item.slug}`}
-            className="font-title text-title-md text-light-on-surface hover:text-light-primary transition-colors duration-state-change ease-state-change"
+            className="font-title text-title-md text-light-on-surface hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm transition-colors duration-state-change ease-state-change"
           >
             <h2>{item.name}</h2>
           </Link>
@@ -50,13 +50,13 @@ export function CartItemRow({ item, onUpdateQty, onRemove }: CartItemRowProps) {
       </div>
 
       <div className="flex items-center justify-between sm:justify-end gap-6 w-full sm:w-auto">
-        <div className="inline-flex items-center border border-light-outline-variant rounded bg-light-surface-container-lowest h-9 px-1">
+        <div className="inline-flex items-center border border-light-outline-variant rounded bg-light-surface-container-lowest h-9 px-1 shadow-card">
           <button
             type="button"
             aria-label={`Diminuir quantidade de ${item.name}`}
             disabled={item.quantity <= 1}
             onClick={() => onUpdateQty(item.productId, -1)}
-            className="w-7 h-7 inline-flex items-center justify-center rounded text-light-on-surface-variant hover:bg-light-surface-container-low disabled:opacity-40 transition-colors duration-state-change ease-state-change"
+            className="w-7 h-7 inline-flex items-center justify-center rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change"
           >
             <Icon name="remove" size={16} />
           </button>
@@ -68,7 +68,7 @@ export function CartItemRow({ item, onUpdateQty, onRemove }: CartItemRowProps) {
             aria-label={`Aumentar quantidade de ${item.name}`}
             disabled={item.quantity >= item.maxStock}
             onClick={() => onUpdateQty(item.productId, 1)}
-            className="w-7 h-7 inline-flex items-center justify-center rounded text-light-on-surface-variant hover:bg-light-surface-container-low disabled:opacity-40 transition-colors duration-state-change ease-state-change"
+            className="w-7 h-7 inline-flex items-center justify-center rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change"
           >
             <Icon name="add" size={16} />
           </button>
@@ -81,7 +81,7 @@ export function CartItemRow({ item, onUpdateQty, onRemove }: CartItemRowProps) {
           <button
             type="button"
             onClick={() => onRemove(item.productId)}
-            className="font-label text-label-sm text-light-error hover:underline"
+            className="font-label text-label-sm text-light-error hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-error rounded px-1"
           >
             Remover
           </button>

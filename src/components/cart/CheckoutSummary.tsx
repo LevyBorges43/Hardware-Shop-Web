@@ -41,7 +41,7 @@ export function CheckoutSummary({
   return (
     <aside
       aria-label="Resumo e pagamento"
-      className="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-6 flex flex-col gap-gutter-lg sticky top-24"
+      className="bg-light-surface-container-lowest rounded-md border border-light-outline-variant shadow-card p-6 flex flex-col gap-gutter-lg sticky top-24"
     >
       <h2 className="font-headline text-headline-sm text-light-on-surface">Resumo do Pedido</h2>
 
@@ -54,27 +54,27 @@ export function CheckoutSummary({
             {totalItems} {totalItems === 1 ? 'item' : 'itens'}
           </span>
         </div>
-        <div className="h-px bg-light-outline-variant" aria-hidden="true" />
-        <div className="flex items-baseline justify-between">
+        <div className="h-px bg-light-outline-variant/80" aria-hidden="true" />
+        <div className="flex items-baseline justify-between gap-3">
           <span className="font-title text-title-md text-light-on-surface">Total</span>
           <span
             data-testid="checkout-total"
-            className="font-headline text-headline-md text-light-on-surface tabular-nums"
+            className="font-headline text-headline-md text-light-on-surface tabular-nums whitespace-nowrap"
           >
             {formatBRL(subtotal)}
           </span>
         </div>
       </div>
 
-      <div className="rounded bg-light-surface-container-low border border-light-outline-variant p-3 flex items-start gap-2.5">
-        <Icon name="info" size={18} className="text-light-on-surface-variant shrink-0 mt-0.5" />
+      <div className="rounded bg-light-surface-container-low border border-light-outline-variant/80 p-3 flex items-start gap-2.5">
+        <Icon name="info" size={18} className="text-light-primary shrink-0 mt-0.5" />
         <p className="font-body text-body-sm text-light-on-surface-variant text-pretty">
           Pedidos de vendedores diferentes são separados automaticamente.
         </p>
       </div>
 
       <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-4">
-        <div className="flex flex-col gap-3 pt-2 border-t border-light-outline-variant">
+        <div className="flex flex-col gap-3 pt-3 border-t border-light-outline-variant/80">
           <div className="flex items-center justify-between">
             <span className="font-title text-title-sm text-light-on-surface">
               Pagamento seguro via Stripe
@@ -94,13 +94,14 @@ export function CheckoutSummary({
                 id="card-number"
                 type="text"
                 inputMode="numeric"
+                aria-invalid={errors.cardNumber ? 'true' : undefined}
                 value={cardNumber}
                 onChange={(e) => {
                   setCardNumber(e.target.value);
                   if (errors.cardNumber) setErrors((prev) => ({ ...prev, cardNumber: undefined }));
                 }}
                 placeholder="4242 •••• •••• 4242"
-                className="w-full h-10 px-3 rounded bg-light-surface-container-low text-light-on-surface placeholder:text-light-on-surface-variant font-mono text-mono-sm tabular-nums border border-light-outline-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary"
+                className="w-full h-10 px-3 rounded bg-light-surface-container-low text-light-on-surface placeholder:text-light-on-surface-variant font-mono text-mono-sm tabular-nums border border-light-outline-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/20 transition-colors duration-state-change"
               />
               {errors.cardNumber && (
                 <p role="alert" className="font-body text-body-sm text-light-error">
@@ -120,13 +121,14 @@ export function CheckoutSummary({
                 <input
                   id="card-exp"
                   type="text"
+                  aria-invalid={errors.expiry ? 'true' : undefined}
                   value={expiry}
                   onChange={(e) => {
                     setExpiry(e.target.value);
                     if (errors.expiry) setErrors((prev) => ({ ...prev, expiry: undefined }));
                   }}
                   placeholder="MM/AA"
-                  className="w-full h-10 px-3 rounded bg-light-surface-container-low text-light-on-surface placeholder:text-light-on-surface-variant font-mono text-mono-sm tabular-nums border border-light-outline-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary"
+                  className="w-full h-10 px-3 rounded bg-light-surface-container-low text-light-on-surface placeholder:text-light-on-surface-variant font-mono text-mono-sm tabular-nums border border-light-outline-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/20 transition-colors duration-state-change"
                 />
                 {errors.expiry && (
                   <p role="alert" className="font-body text-body-sm text-light-error">
@@ -144,13 +146,14 @@ export function CheckoutSummary({
                 <input
                   id="card-cvc"
                   type="text"
+                  aria-invalid={errors.cvc ? 'true' : undefined}
                   value={cvc}
                   onChange={(e) => {
                     setCvc(e.target.value);
                     if (errors.cvc) setErrors((prev) => ({ ...prev, cvc: undefined }));
                   }}
                   placeholder="123"
-                  className="w-full h-10 px-3 rounded bg-light-surface-container-low text-light-on-surface placeholder:text-light-on-surface-variant font-mono text-mono-sm tabular-nums border border-light-outline-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary"
+                  className="w-full h-10 px-3 rounded bg-light-surface-container-low text-light-on-surface placeholder:text-light-on-surface-variant font-mono text-mono-sm tabular-nums border border-light-outline-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/20 transition-colors duration-state-change"
                 />
                 {errors.cvc && (
                   <p role="alert" className="font-body text-body-sm text-light-error">
