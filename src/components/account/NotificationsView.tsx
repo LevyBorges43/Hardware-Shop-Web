@@ -103,7 +103,9 @@ export function NotificationsView() {
                     <span
                       className={cn(
                         'w-2 h-2 rounded-full mt-2 shrink-0',
-                        notification.read ? 'bg-light-outline-variant' : 'bg-light-primary'
+                        notification.read
+                          ? 'bg-light-outline-variant'
+                          : 'bg-light-primary shadow-[0_0_8px_rgba(30,64,175,0.65)]'
                       )}
                       aria-hidden="true"
                     />

@@ -30,9 +30,9 @@ export function OrderCard({ order, totalPrefix, headerActions }: OrderCardProps)
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -6 }}
       transition={MOTION_TRANSITION.surfaceEnter}
-      className="bg-light-surface-container-lowest rounded-md border border-light-outline-variant shadow-card overflow-hidden"
+      className="bg-light-surface-container-lowest rounded-md border border-light-outline-variant shadow-card hover:border-light-primary/35 hover:shadow-card-hover transition-all duration-state-change overflow-hidden"
     >
-      <div className="px-4 sm:px-6 py-4 bg-light-surface-container-low border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-4">
+      <div className="px-4 sm:px-6 py-4 bg-gradient-to-r from-[#090e25]/[0.04] via-light-surface-container-low to-light-surface-container-low border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3 sm:gap-4">
           <span className="font-mono text-mono-sm text-light-on-surface tabular-nums font-semibold">
             {order.code}

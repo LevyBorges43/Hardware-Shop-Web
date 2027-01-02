@@ -41,30 +41,28 @@ export function CheckoutSummary({
   return (
     <aside
       aria-label="Resumo e pagamento"
-      className="bg-light-surface-container-lowest rounded-md border border-light-outline-variant shadow-card p-6 flex flex-col gap-gutter-lg sticky top-24"
+      className="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant shadow-[0_14px_36px_-18px_rgba(0,40,142,0.22)] overflow-hidden flex flex-col sticky top-24"
     >
-      <h2 className="font-headline text-headline-sm text-light-on-surface">Resumo do Pedido</h2>
-
-      <div className="flex flex-col gap-3">
-        <div className="flex items-center justify-between">
-          <span className="font-body text-body-md text-light-on-surface-variant">
-            Quantidade total
-          </span>
-          <span className="font-label text-label-lg text-light-on-surface tabular-nums">
+      <div className="bg-[#10131c] text-white p-5 sm:p-6 flex flex-col gap-3 border-b border-white/10">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="font-headline text-headline-sm text-white">Resumo do Pedido</h2>
+          <span className="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 font-label text-label-sm text-slate-200 tabular-nums">
             {totalItems} {totalItems === 1 ? 'item' : 'itens'}
           </span>
         </div>
-        <div className="h-px bg-light-outline-variant/80" aria-hidden="true" />
-        <div className="flex items-baseline justify-between gap-3">
-          <span className="font-title text-title-md text-light-on-surface">Total</span>
+
+        <div className="flex items-baseline justify-between gap-3 pt-1">
+          <span className="font-label text-label-md text-slate-300">Total</span>
           <span
             data-testid="checkout-total"
-            className="font-headline text-headline-md text-light-on-surface tabular-nums whitespace-nowrap"
+            className="font-headline text-headline-md text-white tabular-nums whitespace-nowrap"
           >
             {formatBRL(subtotal)}
           </span>
         </div>
       </div>
+
+      <div className="p-6 flex flex-col gap-gutter-lg">
 
       <div className="rounded bg-light-surface-container-low border border-light-outline-variant/80 p-3 flex items-start gap-2.5">
         <Icon name="info" size={18} className="text-light-primary shrink-0 mt-0.5" />
@@ -169,6 +167,7 @@ export function CheckoutSummary({
           Finalizar compra
         </Button>
       </form>
+      </div>
     </aside>
   );
 }

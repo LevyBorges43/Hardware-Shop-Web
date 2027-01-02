@@ -6,6 +6,7 @@ import { AnimatePresence } from 'framer-motion';
 import { calculateCartSummary } from '@/domain/cart';
 import { useShop } from '@/store/shop-store';
 import { Button, Icon, SurfaceEntrance } from '@/components/ui';
+import { ClickSpark, ShowcaseBanner } from '@/components/reactbits';
 import { CartItemRow } from './CartItemRow';
 import { CheckoutSummary } from './CheckoutSummary';
 
@@ -14,24 +15,28 @@ export function CartCheckoutView() {
   const summary = calculateCartSummary(state.cartItems);
 
   return (
-    <SurfaceEntrance className="flex flex-col gap-gutter-xl">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div className="flex items-center gap-3">
-          <h1 className="font-headline text-headline-md sm:text-headline-lg text-light-on-surface">
-            Carrinho de Compras
-          </h1>
-          <span className="font-body text-body-md text-light-on-surface-variant tabular-nums">
-            {summary.totalItems} {summary.totalItems === 1 ? 'item' : 'itens'}
-          </span>
-        </div>
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded px-0.5 self-start sm:self-auto"
-        >
-          <Icon name="arrow_back" size={16} />
-          <span>Continuar comprando</span>
-        </Link>
-      </div>
+    <ClickSpark sparkColor="#1e40af" sparkRadius={20}>
+      <SurfaceEntrance className="flex flex-col gap-gutter-xl">
+        <ShowcaseBanner
+          eyebrow="CHECKOUT SEGURO • MULTI-VENDEDOR"
+          title="Carrinho de Compras"
+          subtitle={
+            <span className="tabular-nums">
+              {summary.totalItems} {summary.totalItems === 1 ? 'item' : 'itens'} selecionados para
+              fechamento com pagamento protegido.
+            </span>
+          }
+          telemetry="STRIPE ENCRYPTED • SEPARAÇÃO AUTOMÁTICA POR VENDEDOR"
+          actions={
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-white/10 hover:bg-white/15 border border-white/20 text-blue-50 font-label text-label-md backdrop-blur-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300"
+            >
+              <Icon name="arrow_back" size={16} />
+              <span>Continuar comprando</span>
+            </Link>
+          }
+        />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
         <section
@@ -83,6 +88,7 @@ export function CartCheckoutView() {
           />
         </div>
       </div>
-    </SurfaceEntrance>
+      </SurfaceEntrance>
+    </ClickSpark>
   );
 }
