@@ -36,7 +36,6 @@ export function DashboardShell({
   const isSellerArea = areaLabel.toLowerCase().includes('vendedor');
   const pendingOrdersCount = state.sellerOrders.filter((o) => o.status === 'PENDENTE').length;
   const unansweredQuestionsCount = state.questions.filter((q) => !q.answer).length;
-  const lowStockCount = state.products.filter((p) => p.stock <= 3).length;
 
   const getNavBadge = (href: string): DashboardNavBadge | null => {
     if (!isSellerArea) return null;
@@ -44,10 +43,10 @@ export function DashboardShell({
       return { count: state.products.length, tone: 'neutral' };
     }
     if (href === '/vendedor/pedidos' && pendingOrdersCount > 0) {
-      return { count: pendingOrdersCount, tone: 'warning' };
+      return { count: pendingOrdersCount, tone: 'neutral' };
     }
     if (href === '/vendedor/duvidas' && unansweredQuestionsCount > 0) {
-      return { count: unansweredQuestionsCount, tone: 'warning' };
+      return { count: unansweredQuestionsCount, tone: 'neutral' };
     }
     return null;
   };
@@ -59,8 +58,6 @@ export function DashboardShell({
         navAriaLabel={navAriaLabel}
         navItems={navItems}
         pathname={pathname}
-        isSellerArea={isSellerArea}
-        lowStockCount={lowStockCount}
         getNavBadge={getNavBadge}
       />
 

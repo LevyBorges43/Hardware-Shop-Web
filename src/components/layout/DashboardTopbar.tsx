@@ -18,7 +18,7 @@ export function DashboardTopbar({
   userFirstName,
 }: DashboardTopbarProps) {
   return (
-    <header className="sticky top-0 z-20 h-16 bg-light-surface-container-lowest/90 backdrop-blur-md border-b border-light-outline-variant px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+    <header className="sticky top-0 z-20 h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
       <div className="flex items-center gap-2.5 min-w-0">
         <span className="font-label text-label-md text-light-on-surface-variant truncate">
           {subtitle}

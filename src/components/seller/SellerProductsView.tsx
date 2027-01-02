@@ -133,7 +133,7 @@ export function SellerProductsView() {
       </div>
 
       {filteredProducts.length > 0 && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+        <div className="flex flex-col sm:grid sm:grid-cols-3 sm:items-center gap-4 pt-1">
           <span className="font-body text-body-sm text-light-on-surface-variant tabular-nums">
             {hasActiveFilters
               ? `Exibindo ${filteredProducts.length} de ${state.products.length} anúncios filtrados`
@@ -146,6 +146,7 @@ export function SellerProductsView() {
               onPageChange={setPage}
               ariaLabel="Paginação de produtos"
               compact
+              className="sm:justify-self-center"
             />
           )}
         </div>
