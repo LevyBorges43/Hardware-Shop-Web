@@ -142,3 +142,117 @@
   vertical-align: middle;
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
 }
+
+/* React Bits animations: ShinyText, StarBorder, LogoLoop, TextureLab */
+@keyframes rb-shine {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: -100% 50%;
+  }
+}
+
+@keyframes rb-star-movement-bottom {
+  0% {
+    transform: translate(0%, 0%);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-100%, 0%);
+    opacity: 0;
+  }
+}
+
+@keyframes rb-star-movement-top {
+  0% {
+    transform: translate(0%, 0%);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(100%, 0%);
+    opacity: 0;
+  }
+}
+
+@keyframes rb-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes rb-float-slow {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1.5deg);
+  }
+}
+
+.rb-shiny-text {
+  background-image: linear-gradient(
+    120deg,
+    rgba(219, 234, 254, 0.72) 38%,
+    rgba(255, 255, 255, 1) 50%,
+    rgba(219, 234, 254, 0.72) 62%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rb-shine 4.2s linear infinite;
+}
+
+.rb-star-bottom {
+  animation: rb-star-movement-bottom 4.5s linear infinite alternate;
+}
+
+.rb-star-top {
+  animation: rb-star-movement-top 4.5s linear infinite alternate;
+}
+
+.rb-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: rb-marquee 30s linear infinite;
+}
+
+.rb-marquee-container:hover .rb-marquee-track,
+.rb-marquee-container:focus-within .rb-marquee-track {
+  animation-play-state: paused;
+}
+
+.rb-float-slow {
+  animation: rb-float-slow 6s ease-in-out infinite;
+}
+
+.rb-texture-halftone {
+  background-image: radial-gradient(rgba(184, 196, 255, 0.22) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.rb-texture-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rb-shiny-text,
+  .rb-star-bottom,
+  .rb-star-top,
+  .rb-marquee-track,
+  .rb-float-slow {
+    animation: none !important;
+  }
+
+  .rb-shiny-text {
+    color: #dbeafe;
+    background-image: none;
+    -webkit-background-clip: initial;
+    background-clip: initial;
+  }
+}
