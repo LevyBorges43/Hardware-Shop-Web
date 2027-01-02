@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { findProductBySlug } from '@/domain/catalog';
 import { useShop } from '@/store/shop-store';
 import { Button, Icon, SurfaceEntrance } from '@/components/ui';
+import { ClickSpark } from '@/components/reactbits';
 import { ProductGallery } from './ProductGallery';
 import { ProductPurchaseCard } from './ProductPurchaseCard';
 import { ProductSpecsTable } from './ProductSpecsTable';
@@ -47,8 +48,12 @@ export function ProductDetailView({ slug }: ProductDetailViewProps) {
   const productQuestions = state.questions.filter((q) => q.productId === product.id);
 
   return (
-    <SurfaceEntrance className="flex flex-col gap-section">
-      <nav aria-label="Navegação estrutural" className="flex flex-wrap items-center gap-2 text-light-on-surface-variant">
+    <ClickSpark sparkColor="#1e40af" sparkRadius={20}>
+      <SurfaceEntrance className="flex flex-col gap-section">
+        <nav
+          aria-label="Navegação estrutural"
+          className="inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-card text-light-on-surface-variant self-start"
+        >
         <Link
           href="/"
           className="font-body text-body-md text-light-on-surface-variant hover:text-light-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded px-0.5 transition-colors duration-state-change ease-state-change"
@@ -95,6 +100,7 @@ export function ProductDetailView({ slug }: ProductDetailViewProps) {
         onEditAnswer={answerQuestion}
         onDeleteAnswer={deleteAnswer}
       />
-    </SurfaceEntrance>
+      </SurfaceEntrance>
+    </ClickSpark>
   );
 }

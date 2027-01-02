@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import type { Product } from '@/domain/types';
 import { formatBRL, formatStockStatus } from '@/domain/formatters';
 import { Badge, Button, Icon, SpecChip } from '@/components/ui';
+import { TiltedSpotlightCard } from '@/components/reactbits';
 import { MOTION_TRANSITION } from '@/lib/motion';
 
 export interface ProductCardProps {
@@ -27,28 +28,34 @@ export function ProductCard({ product, onAddToCart }: ProductCardProps) {
   };
 
   return (
-    <motion.article
+    <motion.div
       layout
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.98 }}
-      whileHover={{ y: -2 }}
+      whileHover={{ y: -2, transition: { duration: 0.32, ease: [0.22, 1, 0.36, 1] } }}
       transition={MOTION_TRANSITION.surfaceEnter}
-      className="group/card flex flex-col h-full bg-light-surface-container-lowest rounded-md border border-light-outline-variant shadow-card hover:border-light-primary/35 hover:shadow-card-hover transition-all duration-state-change ease-state-change overflow-hidden"
+      className="h-full"
     >
-      <Link
-        href={`/produtos/${product.slug}`}
-        className="relative bg-light-surface-container-low flex items-center justify-center aspect-[4/3] border-b border-light-outline-variant/80 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary"
-      >
-        <img
-          src={primaryImage}
-          alt={primaryAlt}
-          className="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover/card:scale-[1.03]"
-        />
-        <Badge variant="category" className="absolute top-3 left-3 shadow-card backdrop-blur-sm">
-          {product.category}
-        </Badge>
-      </Link>
+      <TiltedSpotlightCard maxTilt={0} spotlightColor="rgba(30, 64, 175, 0.075)">
+        <article className="group/card relative flex flex-col h-full bg-light-surface-container-lowest rounded-md border border-light-outline-variant shadow-card hover:border-light-primary/30 hover:shadow-card-hover transition-all duration-300 ease-out overflow-hidden">
+          <Link
+            href={`/produtos/${product.slug}`}
+            className="relative bg-light-surface-container-low flex items-center justify-center aspect-[4/3] border-b border-light-outline-variant/80 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary"
+          >
+            <img
+              src={primaryImage}
+              alt={primaryAlt}
+              className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover/card:scale-[1.02]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent -translate-x-full group-hover/card:translate-x-full transition-transform duration-1000 ease-out"
+            />
+            <Badge variant="category" className="absolute top-3 left-3 shadow-card backdrop-blur-sm">
+              {product.category}
+            </Badge>
+          </Link>
 
       <div className="flex flex-col flex-1 p-5 gap-4">
         <div className="flex flex-col gap-2.5">
@@ -109,6 +116,8 @@ export function ProductCard({ product, onAddToCart }: ProductCardProps) {
           </Button>
         </div>
       </div>
-    </motion.article>
+        </article>
+      </TiltedSpotlightCard>
+    </motion.div>
   );
 }

@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import type { ProductGalleryImage } from '@/domain/types';
+import { TiltedSpotlightCard } from '@/components/reactbits';
 import { cn } from '@/lib/cn';
 import { MOTION_TRANSITION } from '@/lib/motion';
 
@@ -20,25 +21,27 @@ export function ProductGallery({ images }: ProductGalleryProps) {
 
   return (
     <div className="flex flex-col gap-gutter-md">
-      <div className="relative bg-light-surface-container-low rounded-md border border-light-outline-variant shadow-card aspect-[4/3] overflow-hidden flex items-center justify-center">
-        <AnimatePresence mode="wait">
-          <motion.img
-            key={activeImage.src}
-            src={activeImage.src}
-            alt={activeImage.alt}
-            initial={{ opacity: 0, scale: 1.015 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={MOTION_TRANSITION.surfaceEnter}
-            className="w-full h-full object-cover"
-          />
-        </AnimatePresence>
-        {safeImages.length > 1 && (
-          <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-sm bg-light-surface-container-lowest/90 backdrop-blur-sm border border-light-outline-variant font-mono text-mono-sm text-light-on-surface tabular-nums shadow-card">
-            {selectedIndex + 1} / {safeImages.length}
-          </span>
-        )}
-      </div>
+      <TiltedSpotlightCard maxTilt={0} spotlightColor="rgba(30, 64, 175, 0.08)">
+        <div className="group/gallery relative bg-light-surface-container-low rounded-lg border border-light-outline-variant shadow-[0_14px_34px_-16px_rgba(0,40,142,0.22)] aspect-[4/3] overflow-hidden flex items-center justify-center">
+          <AnimatePresence mode="wait">
+            <motion.img
+              key={activeImage.src}
+              src={activeImage.src}
+              alt={activeImage.alt}
+              initial={{ opacity: 0, scale: 1.015 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={MOTION_TRANSITION.surfaceEnter}
+              className="w-full h-full object-cover"
+            />
+          </AnimatePresence>
+          {safeImages.length > 1 && (
+            <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-[#10131c]/85 backdrop-blur-md border border-white/15 font-mono text-mono-sm text-slate-100 tabular-nums shadow-lg">
+              {selectedIndex + 1} / {safeImages.length}
+            </span>
+          )}
+        </div>
+      </TiltedSpotlightCard>
 
       {safeImages.length > 1 && (
         <div

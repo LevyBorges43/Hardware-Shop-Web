@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import type { Product } from '@/domain/types';
 import { formatBRL, formatStockStatus } from '@/domain/formatters';
 import { Badge, Button, Icon, SpecChip } from '@/components/ui';
+import { DotGridBackground } from '@/components/reactbits';
 import { MOTION_TRANSITION } from '@/lib/motion';
 
 export interface ProductPurchaseCardProps {
@@ -19,8 +20,12 @@ export function ProductPurchaseCard({ product, onAddToCart }: ProductPurchaseCar
   const stockInfo = formatStockStatus(product.stock);
   const maxQty = Math.max(1, product.stock);
 
-  const handleDecrease = () => setQuantity((q) => Math.max(1, q - 1));
-  const handleIncrease = () => setQuantity((q) => Math.min(maxQty, q + 1));
+  const handleDecrease = () => {
+    setQuantity((q) => Math.max(1, q - 1));
+  };
+  const handleIncrease = () => {
+    setQuantity((q) => Math.min(maxQty, q + 1));
+  };
 
   const handleAdd = () => {
     if (product.stock <= 0) return;
@@ -30,40 +35,45 @@ export function ProductPurchaseCard({ product, onAddToCart }: ProductPurchaseCar
   };
 
   return (
-    <div className="bg-light-surface-container-lowest rounded-md border border-light-outline-variant shadow-card p-5 sm:p-gutter-xl flex flex-col gap-gutter-lg">
-      <div className="flex flex-col gap-gutter-sm">
-        <div className="flex items-center justify-between gap-4">
-          <Badge variant="category">{product.category}</Badge>
+    <div className="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant shadow-[0_14px_36px_-18px_rgba(0,40,142,0.22)] overflow-hidden flex flex-col">
+      <div className="relative overflow-hidden bg-[#10131c] text-white px-5 sm:px-gutter-xl py-5 flex flex-col gap-3 border-b border-white/10">
+        <DotGridBackground gap={22} dotSize={1.2} proximity={115} />
+
+        <div className="relative z-10 flex items-center justify-between gap-4">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-white/10 border border-white/15 font-label text-label-sm text-slate-200">
+            {product.category}
+          </span>
           <Badge variant={stockInfo.tone}>{stockInfo.label}</Badge>
         </div>
 
-        <h1 className="font-headline text-headline-md sm:text-headline-lg text-light-on-surface text-balance">
+        <h1 className="relative z-10 font-headline text-headline-md sm:text-headline-lg text-white text-balance">
           {product.name}
         </h1>
 
+        <div className="relative z-10 flex flex-wrap items-baseline gap-x-3 gap-y-1 pt-1">
+          <span className="font-headline text-headline-md sm:text-headline-lg text-white tabular-nums whitespace-nowrap">
+            {formatBRL(product.price)}
+          </span>
+          <span className="font-body text-body-sm text-slate-300 tabular-nums">
+            à vista no Pix ou cartão
+          </span>
+        </div>
+      </div>
+
+      <div className="p-5 sm:p-gutter-xl flex flex-col gap-gutter-lg">
         {product.highlightSpecs.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 pt-0.5">
+          <div className="flex flex-wrap gap-1.5">
             {product.highlightSpecs.map((spec) => (
               <SpecChip key={spec} label={spec} />
             ))}
           </div>
         )}
 
-        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 pt-2">
-          <span className="font-headline text-headline-md text-light-on-surface tabular-nums whitespace-nowrap">
-            {formatBRL(product.price)}
-          </span>
-          <span className="font-body text-body-sm text-light-on-surface-variant tabular-nums">
-            à vista no Pix ou cartão
-          </span>
-        </div>
-      </div>
+        <p className="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+          {product.description}
+        </p>
 
-      <p className="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
-        {product.description}
-      </p>
-
-      <div className="h-px bg-light-outline-variant/80" aria-hidden="true" />
+        <div className="h-px bg-light-outline-variant/80" aria-hidden="true" />
 
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-md">
         <div className="inline-flex items-center justify-between border border-light-outline-variant rounded bg-light-surface-container-lowest h-11 px-1 shadow-card">
@@ -126,6 +136,7 @@ export function ProductPurchaseCard({ product, onAddToCart }: ProductPurchaseCar
         <span className="font-body text-body-sm tabular-nums">
           Cadastrado em {product.createdAt}
         </span>
+      </div>
       </div>
     </div>
   );

@@ -111,4 +111,26 @@ describe('Storefront & Checkout components', () => {
     await user.click(screen.getByRole('button', { name: 'Cancelar pedido' }));
     expect(screen.queryByRole('button', { name: 'Cancelar pedido' })).not.toBeInTheDocument();
   });
+
+  it('renders React Bits Hero showcase and LogoLoop brands', () => {
+    renderWithProviders(<CatalogView />);
+
+    expect(
+      screen.getByRole('region', { name: /Destaque Hardware Shop e Montador de PC com IA/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('region', { name: /Arquiteturas e marcas homologadas/i })
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Abrir Montador de PC com IA/i })).toBeInTheDocument();
+
+    expect(
+      screen.queryByRole('button', { name: 'Próximo destaque' })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'Destaque anterior' })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('tablist', { name: 'Selecionar destaque' })
+    ).not.toBeInTheDocument();
+  });
 });
