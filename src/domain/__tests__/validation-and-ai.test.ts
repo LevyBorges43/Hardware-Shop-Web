@@ -12,7 +12,12 @@ import {
   validateQuestionText,
   validateRegister,
 } from '@/domain/validation';
-import { buildLocalAssistantReply, calculateBatchTotal } from '@/domain/ai-assistant';
+import {
+  analyzePcBuild,
+  buildLocalAssistantReply,
+  calculateBatchTotal,
+  DEFAULT_RTX_BUILD_SLOTS,
+} from '@/domain/ai-assistant';
 
 describe('domain validators', () => {
   it('validates login and registration payloads', () => {
@@ -91,6 +96,10 @@ describe('AI assistant domain logic', () => {
     });
     expect(comparison.content).toContain('RTX 4070 Super');
     expect(comparison.content).toContain('RX 7800 XT');
+    expect(comparison.comparison?.productIds).toEqual([
+      'prod-rtx-4070-super',
+      'prod-rx-7800-xt',
+    ]);
 
     const cartReply = buildLocalAssistantReply({
       prompt: 'Ver meu carrinho',
@@ -99,5 +108,32 @@ describe('AI assistant domain logic', () => {
     });
     expect(cartReply.content).toContain('2 itens');
     expect(cartReply.content).toContain('R$ 5.390,00');
+  });
+
+  it('analyzes live PC build compatibility, detects LGA 1700 vs AM5 conflict, and suggests fix', () => {
+    const valid = analyzePcBuild(DEFAULT_RTX_BUILD_SLOTS, INITIAL_PRODUCTS);
+    expect(valid.filledSlots).toBe(6);
+    expect(valid.totalPrice).toBe(10858);
+    expect(valid.psuWatts).toBe(850);
+    expect(valid.estimatedWatts).toBeGreaterThan(350);
+
+    const mismatchedSlots = {
+      ...DEFAULT_RTX_BUILD_SLOTS,
+      CPU: 'prod-i7-14700k',
+    };
+    const invalid = analyzePcBuild(mismatchedSlots, INITIAL_PRODUCTS);
+    expect(invalid.status).toBe('incompatible');
+    expect(invalid.issues.some((issue) => issue.id === 'issue-socket-mismatch')).toBe(true);
+
+    const fixReply = buildLocalAssistantReply({
+      prompt: 'Corrigir o conflito de socket na minha build atual',
+      catalog: INITIAL_PRODUCTS,
+      cartItems: INITIAL_CART_ITEMS,
+      currentBuild: mismatchedSlots,
+    });
+    expect(fixReply.content).toContain('Ryzen 7 7800X3D');
+    expect(fixReply.pendingAction?.items.some((i) => i.productId === 'prod-ryzen-7800x3d')).toBe(
+      true
+    );
   });
 });

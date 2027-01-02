@@ -149,6 +149,50 @@ export interface PendingCartAction {
   items: PendingBatchItem[];
 }
 
+export interface AiComparisonRow {
+  label: string;
+  values: string[];
+}
+
+export interface AiComparisonBlock {
+  title: string;
+  category: HardwareCategory;
+  productIds: string[];
+  rows: AiComparisonRow[];
+  verdict: string;
+}
+
+export interface AiProductHighlight {
+  productId: string;
+  reason: string;
+  tag?: string;
+}
+
+export type PcBuildSlots = Record<HardwareCategory, string | null>;
+
+export interface BuildCompatibilityIssue {
+  id: string;
+  severity: 'error' | 'warning';
+  title: string;
+  detail: string;
+  affectedCategories: HardwareCategory[];
+  suggestedFixPrompt?: string;
+}
+
+export interface BuildDiagnostics {
+  selectedProducts: Product[];
+  filledSlots: number;
+  totalSlots: number;
+  totalPrice: number;
+  estimatedWatts: number;
+  psuWatts: number | null;
+  recommendedPsuWatts: number;
+  headroomPercent: number | null;
+  platformLabel: string;
+  status: 'compatible' | 'warning' | 'incompatible' | 'empty';
+  issues: BuildCompatibilityIssue[];
+}
+
 export interface ChatMessage {
   id: string;
   role: 'user' | 'assistant';
@@ -156,6 +200,9 @@ export interface ChatMessage {
   timestamp: string;
   pendingAction?: PendingCartAction;
   toolSteps?: string[];
+  comparison?: AiComparisonBlock;
+  productHighlights?: AiProductHighlight[];
+  followUpPrompts?: string[];
 }
 
 export interface ChatSession {

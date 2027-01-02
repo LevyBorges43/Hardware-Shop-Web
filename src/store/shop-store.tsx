@@ -7,8 +7,10 @@ import type {
   ChatMessage,
   ChatSession,
   CheckoutPaymentPayload,
+  HardwareCategory,
   NotificationItem,
   Order,
+  PcBuildSlots,
   PendingActionStatus,
   Product,
   ProductFormPayload,
@@ -22,6 +24,11 @@ import {
   removeCartItem,
   updateCartItemQuantity,
 } from '@/domain/cart';
+import {
+  createBatchItemsFromProducts,
+  createEmptyBuildSlots,
+  DEFAULT_RTX_BUILD_SLOTS,
+} from '@/domain/ai-assistant';
 import { formatDateBR, slugify } from '@/domain/formatters';
 import { INITIAL_PRODUCTS } from '@/data/products';
 import {
@@ -47,6 +54,7 @@ export interface ShopState {
   notifications: NotificationItem[];
   chatSessions: ChatSession[];
   activeChatSessionId: string;
+  pcBuild: PcBuildSlots;
   aiConfig: AiAssistantConfig;
 }
 
@@ -63,6 +71,7 @@ export function createInitialShopState(): ShopState {
     notifications: INITIAL_NOTIFICATIONS,
     chatSessions: INITIAL_CHAT_SESSIONS,
     activeChatSessionId: INITIAL_CHAT_SESSIONS[0].id,
+    pcBuild: { ...DEFAULT_RTX_BUILD_SLOTS },
     aiConfig: INITIAL_AI_CONFIG,
   };
 }
@@ -94,6 +103,10 @@ export type ShopAction =
       messageId: string;
       status: PendingActionStatus;
     }
+  | { type: 'SET_BUILD_SLOT'; category: HardwareCategory; productId: string | null }
+  | { type: 'LOAD_BUILD_SLOTS'; slots: PcBuildSlots }
+  | { type: 'CLEAR_BUILD' }
+  | { type: 'ADD_BUILD_TO_CART' }
   | { type: 'UPDATE_AI_CONFIG'; config: AiAssistantConfig };
 
 export function shopReducer(state: ShopState, action: ShopAction): ShopState {
@@ -354,6 +367,40 @@ export function shopReducer(state: ShopState, action: ShopAction): ShopState {
       };
     }
 
+    case 'SET_BUILD_SLOT':
+      return {
+        ...state,
+        pcBuild: {
+          ...state.pcBuild,
+          [action.category]: action.productId,
+        },
+      };
+
+    case 'LOAD_BUILD_SLOTS':
+      return {
+        ...state,
+        pcBuild: { ...action.slots },
+      };
+
+    case 'CLEAR_BUILD':
+      return {
+        ...state,
+        pcBuild: createEmptyBuildSlots(),
+      };
+
+    case 'ADD_BUILD_TO_CART': {
+      const selectedIds = Object.values(state.pcBuild).filter((id): id is string => Boolean(id));
+      const selectedProducts = selectedIds
+        .map((id) => state.products.find((product) => product.id === id))
+        .filter((product): product is Product => Boolean(product && product.stock > 0));
+      if (selectedProducts.length === 0) return state;
+      const batch = createBatchItemsFromProducts(selectedProducts);
+      return {
+        ...state,
+        cartItems: addBatchToCart(state.cartItems, batch, state.products),
+      };
+    }
+
     case 'UPDATE_AI_CONFIG':
       return {
         ...state,
@@ -395,6 +442,10 @@ export interface ShopContextValue {
     messageId: string,
     status: PendingActionStatus
   ) => void;
+  setBuildSlot: (category: HardwareCategory, productId: string | null) => void;
+  loadBuildSlots: (slots: PcBuildSlots) => void;
+  clearBuild: () => void;
+  addBuildToCart: () => void;
   saveAiConfig: (config: AiAssistantConfig, newApiKey?: string) => void;
 }
 
@@ -632,6 +683,22 @@ export function ShopProvider({
     [externalService, state.chatSessions]
   );
 
+  const setBuildSlot = useCallback((category: HardwareCategory, productId: string | null) => {
+    dispatch({ type: 'SET_BUILD_SLOT', category, productId });
+  }, []);
+
+  const loadBuildSlots = useCallback((slots: PcBuildSlots) => {
+    dispatch({ type: 'LOAD_BUILD_SLOTS', slots });
+  }, []);
+
+  const clearBuild = useCallback(() => {
+    dispatch({ type: 'CLEAR_BUILD' });
+  }, []);
+
+  const addBuildToCart = useCallback(() => {
+    dispatch({ type: 'ADD_BUILD_TO_CART' });
+  }, []);
+
   const saveAiConfig = useCallback(
     (config: AiAssistantConfig, newApiKey?: string) => {
       const updated: AiAssistantConfig = newApiKey?.trim()
@@ -673,6 +740,10 @@ export function ShopProvider({
       selectChatSession,
       appendChatMessage,
       resolvePendingAiAction,
+      setBuildSlot,
+      loadBuildSlots,
+      clearBuild,
+      addBuildToCart,
       saveAiConfig,
     }),
     [
@@ -701,6 +772,10 @@ export function ShopProvider({
       selectChatSession,
       appendChatMessage,
       resolvePendingAiAction,
+      setBuildSlot,
+      loadBuildSlots,
+      clearBuild,
+      addBuildToCart,
       saveAiConfig,
     ]
   );

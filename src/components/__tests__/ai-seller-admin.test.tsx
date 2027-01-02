@@ -25,7 +25,7 @@ describe('AI Assistant, Account, Seller, and Admin flows', () => {
     renderWithProviders(<AiAssistantView replyDelayMs={0} />);
 
     expect(screen.getByText('Ação pendente: adicionar 6 peças ao carrinho')).toBeInTheDocument();
-    expect(screen.getByText('R$ 10.858,00')).toBeInTheDocument();
+    expect(screen.getAllByText('R$ 10.858,00').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('2 itens')).toBeInTheDocument();
 
     await user.click(
@@ -36,19 +36,37 @@ describe('AI Assistant, Account, Seller, and Admin flows', () => {
     expect(screen.getByText('8 itens')).toBeInTheDocument();
   });
 
-  it('sends quick suggestion prompts and renders animated AI responses', async () => {
+  it('sends quick suggestion prompts, renders rich comparison cards with add-to-cart, and opens Launchpad on new session', async () => {
     const user = userEvent.setup();
     renderWithProviders(<AiAssistantView replyDelayMs={20} />);
 
-    await user.click(screen.getByRole('button', { name: 'Comparar placas de vídeo' }));
+    const compareButtons = screen.getAllByRole('button', { name: 'Comparar placas de vídeo' });
+    await user.click(compareButtons[0]);
 
     await waitFor(() => {
       expect(screen.getByText(/Comparativo em estoque/i)).toBeInTheDocument();
+      expect(screen.getByText('Comparativo técnico de GPUs em estoque')).toBeInTheDocument();
     });
+
+    await user.click(screen.getByRole('button', { name: 'Adicionar ao carrinho' }));
+    expect(screen.getByText('3 itens')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: '+ Nova conversa' }));
     expect(
       await screen.findByText(/Sou o consultor técnico da Hardware Shop/i)
+    ).toBeInTheDocument();
+    expect(screen.getByText('PC Gamer 1440p RTX')).toBeInTheDocument();
+  });
+
+  it('opens conversation history drawer and switches sessions', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<AiAssistantView replyDelayMs={0} />);
+
+    await user.click(screen.getByRole('button', { name: 'Abrir histórico de conversas' }));
+    await user.click(screen.getByRole('button', { name: /Comparativo RAM DDR5 32GB/i }));
+
+    expect(
+      await screen.findByText(/Qual memória DDR5 de 32GB vale mais a pena/i)
     ).toBeInTheDocument();
   });
 

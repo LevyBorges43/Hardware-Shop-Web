@@ -1,5 +1,49 @@
 import type { ChatSession } from '@/domain/types';
 
+export interface AiLaunchpadMission {
+  id: string;
+  title: string;
+  description: string;
+  icon: string;
+  meta: string;
+  prompt: string;
+}
+
+export const AI_LAUNCHPAD_MISSIONS: readonly AiLaunchpadMission[] = [
+  {
+    id: 'mission-rtx-1440p',
+    title: 'PC Gamer 1440p RTX',
+    description: 'Build completa AM5 com RTX 4070 Super, DDR5 6000MHz e fonte ATX 3.0.',
+    icon: 'sports_esports',
+    meta: '6 peças · AM5',
+    prompt: 'Monte um PC gamer com uma RTX custo-benefício usando peças em estoque',
+  },
+  {
+    id: 'mission-budget-5k',
+    title: 'Kit Upgrade até R$ 5.000',
+    description: 'Base Ryzen 7 7800X3D + B650M Wi-Fi 6E + 32GB DDR5 pronta para GPU.',
+    icon: 'savings',
+    meta: 'Até R$ 5.000',
+    prompt: 'Montar PC até R$ 5.000',
+  },
+  {
+    id: 'mission-compare-gpu',
+    title: 'RTX 4070 Super vs RX 7800 XT',
+    description: 'Comparativo direto de VRAM, TDP, DLSS 3.5 e custo por real em estoque.',
+    icon: 'compare_arrows',
+    meta: '12GB vs 16GB',
+    prompt: 'Comparar placas de vídeo',
+  },
+  {
+    id: 'mission-compare-cpu',
+    title: 'Ryzen 7 7800X3D vs Core i7-14700K',
+    description: 'Veja qual processador rende mais em jogos, multitarefa e compatibilidade.',
+    icon: 'memory',
+    meta: 'AM5 vs LGA 1700',
+    prompt: 'Comparar processadores Ryzen vs Intel',
+  },
+] as const;
+
 export const INITIAL_CHAT_SESSIONS: ChatSession[] = [
   {
     id: 'session-rtx-build',
@@ -85,6 +129,11 @@ export const INITIAL_CHAT_SESSIONS: ChatSession[] = [
             },
           ],
         },
+        followUpPrompts: [
+          'Trocar GPU pela RX 7800 XT para economizar R$ 810',
+          'Comparar placas de vídeo',
+          'Comparar processadores Ryzen vs Intel',
+        ],
       },
     ],
   },
@@ -106,6 +155,17 @@ export const INITIAL_CHAT_SESSIONS: ChatSession[] = [
         toolSteps: ['Buscando produtos por preço', 'Detalhes e specs'],
         content:
           'Para a plataforma AM5 (Ryzen 7000), o ponto ideal de estabilidade e latência é 6000MHz CL30. Temos em estoque o kit Memória DDR5 32GB 6000MHz (2x16GB CL30) por R$ 949,00 com suporte nativo AMD EXPO.',
+        productHighlights: [
+          {
+            productId: 'prod-ram-ddr5-32gb',
+            reason: 'Dual-channel 2x16GB 6000MHz CL30 com perfil AMD EXPO otimizado para AM5.',
+            tag: 'Sweet spot AM5',
+          },
+        ],
+        followUpPrompts: [
+          'Montar PC até R$ 5.000',
+          'Comparar processadores Ryzen vs Intel',
+        ],
       },
     ],
   },
@@ -127,6 +187,17 @@ export const INITIAL_CHAT_SESSIONS: ChatSession[] = [
         toolSteps: ['Detalhes e specs', 'Buscando produtos por preço'],
         content:
           'A RTX 4070 Super consome 220W de TDP. Embora 650W já atenda, a Fonte Modular 850W 80+ Gold padrão ATX 3.0 (R$ 749,00) entrega cabo nativo 12VHPWR, operação silenciosa e margem segura para futuros upgrades de GPU.',
+        productHighlights: [
+          {
+            productId: 'prod-psu-850w-gold',
+            reason: 'Padrão ATX 3.0 com conector nativo 12VHPWR e operação zero-RPM silenciosa.',
+            tag: 'ATX 3.0 · 80+ Gold',
+          },
+        ],
+        followUpPrompts: [
+          'Monte um PC gamer com RTX custo-benefício',
+          'Comparar placas de vídeo',
+        ],
       },
     ],
   },
@@ -135,5 +206,6 @@ export const INITIAL_CHAT_SESSIONS: ChatSession[] = [
 export const AI_QUICK_SUGGESTIONS: readonly string[] = [
   'Montar PC até R$ 5.000',
   'Comparar placas de vídeo',
+  'Comparar processadores Ryzen vs Intel',
   'Ver meu carrinho',
 ] as const;
