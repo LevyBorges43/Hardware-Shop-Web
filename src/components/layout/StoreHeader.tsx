@@ -1,49 +1,24 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { AnimatePresence, motion } from 'framer-motion';
 import { Badge, Icon, SearchBar } from '@/components/ui';
+import { Counter } from '@/components/reactbits';
 import { calculateCartSummary } from '@/domain/cart';
 import { useShop } from '@/store/shop-store';
 import { cn } from '@/lib/cn';
-import { MOTION_TRANSITION } from '@/lib/motion';
+import { UserAccountMenu } from './UserAccountMenu';
 
 export function StoreHeader() {
   const pathname = usePathname();
   const router = useRouter();
   const { state, setSearchQuery } = useShop();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
 
   const { totalItems } = calculateCartSummary(state.cartItems);
   const hasUnreadNotifications = state.notifications.some((n) => !n.read);
   const isAiActive = pathname === '/assistente-ia';
   const isNotificationsActive = pathname === '/notificacoes';
-
-  useEffect(() => {
-    function handleOutsideClick(event: MouseEvent) {
-      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
-        setMenuOpen(false);
-      }
-    }
-    function handleEscape(event: KeyboardEvent) {
-      if (event.key === 'Escape') {
-        setMenuOpen(false);
-      }
-    }
-    document.addEventListener('mousedown', handleOutsideClick);
-    document.addEventListener('keydown', handleEscape);
-    return () => {
-      document.removeEventListener('mousedown', handleOutsideClick);
-      document.removeEventListener('keydown', handleEscape);
-    };
-  }, []);
-
-  const handleSearchChange = (value: string) => {
-    setSearchQuery(value);
-  };
 
   const handleSearchSubmit = () => {
     if (pathname !== '/') {
@@ -52,7 +27,7 @@ export function StoreHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant shadow-card">
+    <header className="sticky top-0 z-30 bg-light-surface-container-lowest/90 backdrop-blur-md border-b border-light-outline-variant/90 shadow-card">
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-page-margin h-16 flex items-center justify-between gap-3 sm:gap-4 lg:gap-5">
         <Link
           href="/"
@@ -69,12 +44,15 @@ export function StoreHeader() {
         <div className="flex-1 min-w-0 max-w-xl hidden sm:block">
           <SearchBar
             value={state.searchQuery}
-            onChange={handleSearchChange}
+            onChange={setSearchQuery}
             onSubmit={handleSearchSubmit}
           />
         </div>
 
-        <nav aria-label="Ações da conta" className="flex items-center gap-1.5 sm:gap-2 lg:gap-2.5 shrink-0">
+        <nav
+          aria-label="Ações da conta"
+          className="flex items-center gap-1.5 sm:gap-2 lg:gap-2.5 shrink-0"
+        >
           <Link
             href="/assistente-ia"
             aria-current={isAiActive ? 'page' : undefined}
@@ -126,9 +104,7 @@ export function StoreHeader() {
             >
               <Icon name="notifications" size={20} />
             </Link>
-            {hasUnreadNotifications && (
-              <Badge variant="dot" className="absolute top-2 right-2" />
-            )}
+            {hasUnreadNotifications && <Badge variant="dot" className="absolute top-2 right-2" />}
           </div>
 
           <div className="relative inline-flex">
@@ -144,92 +120,15 @@ export function StoreHeader() {
             >
               <Icon name="shopping_cart" size={20} />
             </Link>
-            <Badge
-              variant="numeric"
-              ariaLabel={`${totalItems} itens no carrinho`}
-              className="absolute -top-0.5 -right-0.5"
+            <span
+              aria-label={`${totalItems} itens no carrinho`}
+              className="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums pointer-events-none shadow-card"
             >
-              {totalItems}
-            </Badge>
+              <Counter value={totalItems} />
+            </span>
           </div>
 
-          <div className="relative" ref={menuRef}>
-            <button
-              type="button"
-              aria-expanded={menuOpen}
-              aria-haspopup="menu"
-              aria-label={`Menu do usuário ${state.user.firstName}`}
-              onClick={() => setMenuOpen((open) => !open)}
-              className="inline-flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-outline hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
-            >
-              <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
-                {state.user.firstName.charAt(0).toUpperCase()}
-              </span>
-              <span className="font-label text-label-lg text-light-on-surface hidden sm:inline">
-                {state.user.firstName}
-              </span>
-              <motion.span
-                animate={{ rotate: menuOpen ? 180 : 0 }}
-                transition={MOTION_TRANSITION.stateChange}
-                className="inline-flex text-light-on-surface-variant"
-              >
-                <Icon name="expand_more" size={16} />
-              </motion.span>
-            </button>
-
-            <AnimatePresence>
-              {menuOpen && (
-                <motion.div
-                  role="menu"
-                  initial={{ opacity: 0, y: 6, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 4, scale: 0.98 }}
-                  transition={MOTION_TRANSITION.surfaceEnter}
-                  className="absolute right-0 mt-2 w-60 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-popover p-1.5 z-40"
-                >
-                  <div className="px-3 py-2.5 border-b border-light-outline-variant mb-1">
-                    <p className="font-title text-title-sm text-light-on-surface truncate">
-                      {state.user.name}
-                    </p>
-                    <p className="font-body text-body-sm text-light-on-surface-variant truncate">
-                      {state.user.email}
-                    </p>
-                  </div>
-
-                  {[
-                    { href: '/perfil', label: 'Minha Conta', icon: 'person' },
-                    { href: '/pedidos', label: 'Meus Pedidos', icon: 'receipt_long' },
-                    { href: '/assistente-ia', label: 'Assistente IA', icon: 'smart_toy' },
-                    { href: '/vendedor/produtos', label: 'Painel do Vendedor', icon: 'inventory_2' },
-                    { href: '/admin/ia', label: 'Painel Admin (IA)', icon: 'tune' },
-                  ].map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      role="menuitem"
-                      onClick={() => setMenuOpen(false)}
-                      className="flex items-center gap-2.5 px-3 py-2 rounded font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change"
-                    >
-                      <Icon name={item.icon} size={16} />
-                      <span>{item.label}</span>
-                    </Link>
-                  ))}
-
-                  <div className="my-1 h-px bg-light-outline-variant" />
-
-                  <Link
-                    href="/login"
-                    role="menuitem"
-                    onClick={() => setMenuOpen(false)}
-                    className="flex items-center gap-2.5 px-3 py-2 rounded font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change"
-                  >
-                    <Icon name="login" size={16} />
-                    <span>Entrar / Trocar conta</span>
-                  </Link>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+          <UserAccountMenu user={state.user} />
         </nav>
       </div>
 
@@ -237,7 +136,7 @@ export function StoreHeader() {
         <SearchBar
           inputId="search-input-mobile"
           value={state.searchQuery}
-          onChange={handleSearchChange}
+          onChange={setSearchQuery}
           onSubmit={handleSearchSubmit}
         />
       </div>
